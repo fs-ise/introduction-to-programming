@@ -176,3 +176,60 @@ Take notes on improvements and common questions during the session and add them 
 :::
 
 See the Python solution coverage forms after **Groups** at the beginning of the printed teaching notes.
+
+
+# TODO: closing session comments
+
+
+
+Give advice on programming
+
+
+- Understand: locate relevant code, have it summarized and explained
+- Develop and test -> version in Git; incrementally (break it down into steps that can be challenged/improved/understood)
+- Collaborate: opencode (cli) instead of copy-paste ; general direction: give context and roles, skills to interact independently with the project, write AGENTS.md
+- Evaluate: Test data, assumptions -> SAFE-AI (manifesto) framework: Modeling, requirements, development, evaluation (with stakeholders)
+
+Argument for closing with the manifesto: tools change quickly, we need the mental framework (especially for more complex and critical software)
+
+
+https://chatgpt.com/c/6af6dc69-3d88-83eb-9134-c1be24a0bc2c
+
+
+Should we use LLMs/AI to support our scripts (service to users) or to develop it in the first place? or to test it?...
+API examples: using an LLM in the Python script:
+
+import os
+import requests
+
+response = requests.post(
+    "https://api.openai.com/v1/responses",
+    headers={
+        "Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"
+    },
+    json={
+        "model": "gpt-6-luna",
+        "input": "Explain what Python is in one sentence."
+    },
+)
+
+response.raise_for_status()
+
+for item in response.json()["output"]:
+    for content in item.get("content", []):
+        if content["type"] == "output_text":
+            print(content["text"])
+
+
+# OR simpler through a library:
+
+from openai import OpenAI
+
+client = OpenAI()  # Reads OPENAI_API_KEY automatically
+
+response = client.responses.create(
+    model="gpt-5.5",
+    input="Explain Python in one sentence."
+)
+
+print(response.output_text)
