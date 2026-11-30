@@ -229,6 +229,26 @@ Break — 10 minutes
 
 ![](../images/functions_summary_explanations.png)
 
+::: {.callout-note title="Teaching note: two perspectives on a function"}
+
+A function has two sides:
+
+- **Calling a function:** The caller needs to know the function's name, what
+  inputs it expects, and whether it returns a value. The caller can use it
+  without knowing how it works or where its definition is stored.
+- **Defining a function:** The definition describes what happens to the input
+  values: the function receives them through its parameters, processes them,
+  and may return a result. It does not know the caller's variable names or the
+  wider context, such as what the caller will do with the result. The caller is
+  responsible for providing suitable inputs and using the result appropriately.
+
+This separation hides implementation details and lets the rest of a program
+focus on what it needs the function to do. In a script, function definitions
+are usually placed before the code that calls them—or imported from another
+file—so the function is defined when Python reaches the call.
+
+:::
+
 ### First function: print information
 
 This function prints information and does not explicitly return a value:
