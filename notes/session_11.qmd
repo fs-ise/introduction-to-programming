@@ -14,6 +14,12 @@ Notes:
 - JSON: relevance (apps, ...)
 - API examples: depending on remaining time.
 
+## macOS: Spyder crashes after an update
+
+Direct students to the [Spyder macOS troubleshooting guide](https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html) for the separate-environment workaround. The guide includes a link to the related issue report.
+
+{{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html width=180 height=180 >}}
+
 Keep API examples non-executable in rendered notes and select them according to the remaining class time.
 
 ```{mermaid}
