@@ -36,6 +36,10 @@ The course formulas use English function names, commas as argument separators, a
 
 You need Python and the course's Anaconda environment. Follow the setup and installation instructions provided through Canvas.
 
+#### What should I do if Spyder crashes after a macOS update?
+
+See the [Spyder macOS troubleshooting guide](student_guide/spyder-macos.qmd) for a workaround using a separate Conda environment.
+
 #### Do I need both Python and Anaconda?
 
 Python is the programming language and runtime. Anaconda is a distribution that installs Python together with useful tools and packages. For this course, use the Anaconda setup provided through Canvas rather than installing the components separately.
