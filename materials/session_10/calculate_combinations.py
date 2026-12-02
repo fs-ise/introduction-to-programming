@@ -4,10 +4,9 @@ def factorial(n):
         fac = fac * i
     return fac
 
-
 def combinations(n, k):
-    return factorial(n) / (factorial(n - k) * factorial(k))
-
+    # Note: "/" returns the same result as a float
+    return factorial(n) // (factorial(n - k) * factorial(k))
 
 n = int(input("Enter n: "))
 k = int(input("Enter k: "))

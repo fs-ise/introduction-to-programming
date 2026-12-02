@@ -221,12 +221,16 @@ print('Peter')
 
 Predict the result of each block before running it.
 
+### Task 1
+
 ```{python}
 x = 15
 x = x + 5
 print(x)
 ```
 Note: for the `x = x + 5`, the **slide 12** provides an animated explanation.
+
+### Task 2
 
 ```{python}
 x = 4
@@ -235,6 +239,8 @@ x = 2
 print(x, y)
 ```
 
+### Task 3
+
 ```{python}
 a = 4.5
 b = 2
@@ -242,6 +248,8 @@ print(a // b)
 ```
 
 Note: Floor division returns the largest integer less than or equal to the result.
+
+### Task 4
 
 ```{python}
 x = 17 / 2 % 2 * 3**3
@@ -253,11 +261,15 @@ Note: Python evaluates according to operator precedence (like in mathematics): f
 
 Example of a **multiple assignment**:
 
+### Task 5
+
 ```{python}
 x, y = 2, 6
 x, y = y, x + 2
 print(x, y)
 ```
+
+### Task 6
 
 ```python
 a, b = 2, 3
@@ -280,9 +292,13 @@ b = c+1
 ```
 :::
 
-## Slide 13 — Basic formula programs
+## Slide 13 — Exercises on basic formula programs
+
+### 1. Calculate the area of a circle
 
 {{< teaching-file ../materials/session_04/CircleArea1.py >}}
+
+### 2. Calculate an investment's future value
 
 {{< teaching-file ../materials/session_04/FutureValue.py >}}
 
@@ -433,6 +449,8 @@ exped1.head()
 [`../materials/data/countries.csv`](../materials/data/countries.csv){.teaching-button .teaching-button-exercise}
 :::
 
+### 1. Import and inspect the countries data
+
 {{< teaching-file ../materials/session_04/countries.py >}}
 
 ### Exercise
@@ -440,6 +458,8 @@ exped1.head()
 ::: {.teaching-file}
 [`../materials/data/insurance.xlsx`](../materials/data/insurance.xlsx){.teaching-button .teaching-button-exercise}
 :::
+
+### 2. Import and export the insurance data
 
 {{< teaching-file ../materials/session_04/insurance.py >}}
 

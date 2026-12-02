@@ -12,7 +12,6 @@
 # Use iloc[0:5, [0, 2, 3]] to display rows 0 to 4 and columns at positions 0,
 # 2, and 3. Use loc to display rows with labels 0 to 4 and columns date,
 # product, and turnover.
-# Compare the stop values in the iloc and loc row slices.
 
 
 # 4. Group the data by region and calculate the total turnover for each region.

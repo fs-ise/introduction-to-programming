@@ -375,7 +375,7 @@ Distinguish between:
 - Using an LLM through a user interface (e.g., ChatGPT).
 - Integrating an LLM into a software application through an API.
 
-#### Instructor demonstration: calling an LLM from Python
+::: {.callout-note title="Instructor demonstration: calling an LLM from Python"}
 
 Show how a few lines of Python can integrate an LLM into an application.
 Use the example of an enterprise system turning a customer conversation into
@@ -436,6 +436,8 @@ returning existing reference data.
 
 Keep this demonstration instructor-led. Students do not need to
 install additional libraries or obtain API credentials.
+
+:::
 
 ::: {.callout-note title="Discussion: AI as part of an application"}
 

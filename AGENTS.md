@@ -40,11 +40,24 @@ tests in `tests/`.
   the instructor requests it or correctness requires it.
 - Prefer brief comments and clear variable names to explain examples.
 
+## Heading hierarchy for exercises and notes
+
+- Use the YAML `title` as the page-level heading; do not add a body `#` heading.
+- Use `##` for major sections and `###` for their subsections. Keep the
+  hierarchy continuous and avoid deeper headings.
+- Use `##` for exercise groups or topic sections and `###` for each individual
+  exercise. Number exercises within their group; do not use deeper heading
+  levels for exercise tasks.
+- In teaching notes, use `##` for major teaching sections and `###` for their
+  subsections.
+- Put instructor demonstrations and instructor notes in Quarto callouts rather
+  than using headings to label them.
+
 ## Exercise-sheet formatting
 
 - Mark take-home tasks by appending `(take-home)` to the task heading, for
-  example `### 1. Task title (take-home)`. Preserve the existing heading level
-  and numbering for nested tasks.
+  example `### 1. Task title (take-home)`. Preserve task numbering when
+  restructuring nested exercise groups.
 - Do not use standalone `**Homework**` labels or separate homework labels below
   task descriptions; the heading should identify each take-home task.
 

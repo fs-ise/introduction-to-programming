@@ -527,17 +527,17 @@ Key points:
 
 Pedagogical moment: Change `JFK` to `LHR`. Ask students to predict the output before running the code.
 
-### Understanding how Python executes statements
+## Understanding how Python executes statements
 
 Before introducing blocks, revisit familiar programs and ask students to trace
 how Python executes their statements.
 
-#### 1\. Sequential execution
+### 1. Sequential execution
 
 Go through the string operation script. Emphasize that
 Python normally executes statements one after another, from top to bottom.
 
-#### 2\. A statement can involve several operations
+### 2. A statement can involve several operations
 
 Return to the airline message example:
 
@@ -548,7 +548,7 @@ message = 'Flight "' + ticket[:6] + '" is ready'
 Ask students to trace the slice, the string concatenations, and the assignment.
 Emphasize that one statement can involve several operations.
 
-#### 3\. A statement may span multiple physical lines
+### 3. A statement may span multiple physical lines
 
 Return to the motivating airline example and ask students to reformat its
 existing print statement across multiple physical lines without changing what
@@ -564,7 +564,7 @@ Ask whether Python executes this as several separate statements or one
 statement spread across several physical lines. Point out that the open
 parentheses show that the `print()` call continues across lines.
 
-#### 4\. Compound statements introduce blocks
+### 4. Compound statements introduce blocks
 
 Return to the motivating destination check and expand its `if` block to include
 several instructions:

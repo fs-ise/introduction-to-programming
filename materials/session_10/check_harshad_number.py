@@ -8,6 +8,5 @@ def isHarshad(num):
     else:
         return False
 
-
 number = int(input("Please enter a number: "))
 print(isHarshad(number))

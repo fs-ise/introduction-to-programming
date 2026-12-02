@@ -43,7 +43,7 @@ countries = pd.read_csv("countries.csv")
 ```
 :::
 
-- Calculate and print the sum of `Area`.
+### 1. Calculate and print the sum of `Area`
 
 ::: {.sol}
 ```{python}
@@ -52,19 +52,25 @@ countries["Area"].sum()
 ```
 :::
 
-- Calculate and print the average and variance of `GDP`.
+### 2. Calculate and print the average of `GDP`
 
 ::: {.sol}
 ```{python}
-# Calculate the average and sample variance of GDP.
 countries["GDP"].mean()
+```
+:::
+
+### 3. Calculate and print the variance of `GDP`
+
+::: {.sol}
+```{python}
 countries["GDP"].var()
 ```
 :::
 
 {{< pagebreak >}}
 
-- Calculate and print the averages of `Population`, `Area`, and `GDP`.
+### 4. Calculate and print the averages of `Population`, `Area`, and `GDP`
 
 ::: {.sol}
 ```{python}
@@ -72,7 +78,7 @@ countries.loc[:, ["Population", "Area", "GDP"]].mean()
 ```
 :::
 
-- Calculate and print the averages of `Population`, `Area`, and `GDP` for the US, Japan, Germany, and UK.
+### 5. Calculate and print the averages of `Population`, `Area`, and `GDP` for the US, Japan, Germany, and UK
 
 ::: {.sol}
 `.loc` selects rows by index labels, not by country names. Inspect the available labels with `countries.index`. For example, the US has label `2`, Japan `10`, Germany `11`, and the UK `13`. Country names are values in the `Country` column; the numbers are row labels.
@@ -82,7 +88,7 @@ countries.loc[[2, 10, 11, 13], ["Population", "Area", "GDP"]].mean()
 ```
 :::
 
-- Find the smallest area.
+### 6. Find the smallest area
 
 ::: {.sol}
 ```{python}
@@ -90,7 +96,7 @@ countries["Area"].min()
 ```
 :::
 
-- Calculate and print correlations between the numerical variables, and interpret the result.
+### 7. Calculate and print correlations between the numerical variables, and interpret the result
 
 ::: {.sol}
 ```{python}
@@ -102,7 +108,7 @@ The diagonal is 1 because each variable is perfectly correlated with itself. Off
 
 {{< pagebreak >}}
 
-- Generate statistical summaries for `Population`, `Area`, and `GDP`, and for `Country` and `Continent`.
+### 8. Generate a statistical summary for `Population`, `Area`, and `GDP`
 
 ::: {.sol}
 `describe()` gives a compact, type-aware summary. Numeric columns include statistics such as mean and standard deviation; categorical columns include counts and the most frequent value.
@@ -110,13 +116,21 @@ The diagonal is 1 because each variable is perfectly correlated with itself. Off
 ```{python}
 countries.loc[:, ["Population", "Area", "GDP"]].describe()
 ```
+:::
+
+### 9. Generate a statistical summary for `Country` and `Continent`
+
+::: {.sol}
+`describe()` gives a compact, type-aware summary. Numeric columns include
+statistics such as mean and standard deviation; categorical columns include
+counts and the most frequent value.
 
 ```{python}
 countries.loc[:, ["Country", "Continent"]].describe()
 ```
 :::
 
-- Count the different continents in the `Continent` column.
+### 10. Count the different continents in the `Continent` column
 
 ::: {.sol}
 ```{python}
@@ -124,7 +138,7 @@ len(countries["Continent"].unique())
 ```
 :::
 
-- Print the number of countries per continent.
+### 11. Print the number of countries per continent
 
 ::: {.sol}
 Each country occurs only once in this dataset, so counting rows is equivalent to counting countries. `value_counts()` reports how many rows belong to each category.
@@ -138,7 +152,7 @@ countries["Continent"].value_counts()
 
 **Assignment:** Use the dataframe `countries`:
 
-- Create a line chart of the numerical variables with country names on the x-axis.
+### 1. Create a line chart of the numerical variables with country names on the x-axis
 
 ::: {.sol}
 ```{python}
@@ -155,7 +169,7 @@ countries.plot(
 
 {{< pagebreak >}}
 
-- Create a bar chart to show the number of countries per continent.
+### 2. Create a bar chart to show the number of countries per continent
 
 ::: {.sol}
 First, construct the chart data with `value_counts()`, which produces one count per continent. Then use those counts to create the bar chart.
@@ -166,7 +180,7 @@ continent_counts.plot(kind="bar", ylabel="Number of countries")
 ```
 :::
 
-- Create a pie chart to show the number of countries per continent.
+### 3. Create a pie chart to show the number of countries per continent
 
 ::: {.sol}
 ```{python}
@@ -177,7 +191,7 @@ continent_counts.plot(kind="pie", ylabel="", autopct="%1.1f%%")
 
 {{< pagebreak >}}
 
-- Create a density plot and a box plot for `GDP`, and interpret both charts.
+### 4. Create a density plot and a box plot for `GDP`, and interpret both charts
 
 ::: {.sol}
 The density plot shows the overall distribution of GDP; the box plot summarizes its center, spread, and potential outliers.
@@ -215,7 +229,7 @@ temperatures.plot(
 
 **Assignment:** Use the dataframe `countries`:
 
-- Select and print the data for countries with an area greater than 8,000.
+### 1. Select and print the data for countries with an area greater than 8,000
 
 ::: {.sol}
 A comparison such as `countries["Area"] > 8000` creates a Boolean Series with one `True` or `False` value per row. Use that Series inside `.loc[...]` to retain matching rows.
@@ -226,7 +240,7 @@ countries.loc[countries["Area"] > 8000]
 ```
 :::
 
-- Calculate the average GDP for countries with an area greater than 8,000 and for countries with an area smaller than 800.
+### 2. Calculate the average GDP for countries with an area greater than 8,000 and for countries with an area smaller than 800
 
 ::: {.sol}
 Filter to countries with an area greater than 8,000, then calculate their average GDP.
@@ -245,7 +259,7 @@ countries.loc[countries["Area"] < 800, "GDP"].mean()
 
 {{< pagebreak >}}
 
-- Select and print the data for countries with an area greater than 8,000 and a population smaller than 400.
+### 3. Select and print the data for countries with an area greater than 8,000 and a population smaller than 400
 
 ::: {.sol}
 Combine conditions with `&` for **and** or `|` for **or**. Parenthesize each comparison so Pandas evaluates it before combining the conditions.
@@ -258,7 +272,7 @@ large_and_less_populated
 ```
 :::
 
-- Adjust the previous query to print only `Country` and `GDP`.
+### 4. Adjust the previous query to print only `Country` and `GDP`
 
 ::: {.sol}
 The second argument to `.loc` selects columns as well as rows.
@@ -274,7 +288,7 @@ large_country_gdp
 
 {{< pagebreak >}}
 
-- Create a bar chart of the previous query's results.
+### 5. Create a bar chart of the previous query's results
 
 ::: {.sol}
 ```{python}
@@ -284,7 +298,7 @@ large_country_gdp.plot(x="Country", y="GDP", kind="bar", rot=0)
 ```
 :::
 
-- Create a pie chart of the number of countries per continent where the population is smaller than 100.
+### 6. Create a pie chart of the number of countries per continent where the population is smaller than 100
 
 ::: {.sol}
 Filter before counting categories to get the number of qualifying country rows per continent.
@@ -298,7 +312,7 @@ small_population_counts.plot(kind="pie", ylabel="", autopct="%1.1f%%")
 ```
 :::
 
-- Create a density plot for the GDP values of European countries.
+### 7. Create a density plot for the GDP values of European countries
 
 ::: {.sol}
 ```{python}
@@ -309,20 +323,23 @@ europe_gdp.plot(kind="density", title="GDP density: Europe")
 ```
 :::
 
-## Slide 56 — Grouping and aggregation: countries
+## Slide 56 — Grouping and aggregation
 
-**Assignment:** Use the dataframe `countries`:
+The lecture groups these under task 1 (`countries`) and task 2 (`insurance`).
+The lettered identifiers below preserve the order of the slide's subitems.
 
-- Print the number of countries per continent using `groupby()`.
+### 1a. Print the number of countries per continent using `groupby()`
 
 ::: {.sol}
-`groupby()` partitions rows by category. Since each country appears once, counting the `Country` values gives the number of countries in each continent.
+`groupby()` partitions rows by category. Since each country appears once,
+counting the `Country` values gives the number of countries in each continent.
+
 ```{python}
 countries.groupby("Continent")["Country"].count()
 ```
 :::
 
-- Calculate the average GDP for each continent.
+### 1b. Calculate the average GDP for each continent
 
 ::: {.sol}
 ```{python}
@@ -330,7 +347,7 @@ countries.groupby("Continent")["GDP"].mean()
 ```
 :::
 
-- Calculate the average GDP-per-population ratio for each continent.
+### 3. Calculate the average GDP-per-population ratio for each continent
 
 ::: {.sol}
 Create a GDP-per-population column first, then average that derived measure by continent.
@@ -348,7 +365,7 @@ countries.groupby("Continent")["GDP_by_Pop"].mean()
 
 To display large numbers in decimal form, use `pd.options.display.float_format = '{:.2f}'.format`.
 
-- Calculate the average `InsuredValue` per state.
+### 1. Calculate the average `InsuredValue` per state
 
 ::: {.sol}
 ```{python}
@@ -367,7 +384,7 @@ insurance.groupby("State")["InsuredValue"].mean()
 
 {{< pagebreak >}}
 
-- Count `InsuredValue` per state.
+### 2. Count `InsuredValue` per state
 
 ::: {.sol}
 `count()` counts non-missing values in the selected column.
@@ -377,7 +394,7 @@ insurance.groupby("State")["InsuredValue"].count()
 ```
 :::
 
-- Count `InsuredValue` per state for records where flood coverage is part of the contract.
+### 3. Count `InsuredValue` per state for records where flood coverage is part of the contract
 
 ::: {.sol}
 Filter for flood coverage before grouping and counting.
@@ -389,7 +406,7 @@ insurance.loc[insurance["Flood"] == "Y"].groupby("State")["InsuredValue"].count(
 
 {{< pagebreak >}}
 
-- Count `InsuredValue` per state for records where flood or earthquake coverage is part of the contract.
+### 4. Count `InsuredValue` per state for records where flood or earthquake coverage is part of the contract
 
 ::: {.sol}
 Combine the flood and earthquake conditions with `|` (**or**), then group and count.

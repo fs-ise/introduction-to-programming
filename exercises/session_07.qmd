@@ -38,7 +38,7 @@ import pandas as pd
 sales = pd.read_excel("Sales.xlsx")
 ```
 
-### Summarize turnover by region
+### 1. Summarize turnover by region
 
 Calculate the total turnover in each region.
 
@@ -53,7 +53,7 @@ pd.pivot_table(
 ```
 :::
 
-### Filter to actual sales
+### 2. Filter to actual sales
 
 The dataset includes both actual and target values. Calculate total turnover by region for actual sales only.
 
@@ -68,7 +68,7 @@ pd.pivot_table(
 ```
 :::
 
-### Apply multiple aggregation functions
+### 3. Apply multiple aggregation functions
 
 For actual sales, calculate the sum, mean, and standard deviation of turnover by region.
 
@@ -83,7 +83,7 @@ pd.pivot_table(
 ```
 :::
 
-### Add products as a column dimension
+### 4. Add products as a column dimension
 
 Show the sum of turnover by region and product, first for the entire dataset and then for actual sales only.
 
@@ -111,7 +111,7 @@ pd.pivot_table(
 
 {{< needspace 16 >}}
 
-### Combine filters
+### 5. Combine filters
 
 Calculate actual turnover by region and product for 2020. Parenthesize each Pandas comparison before combining conditions with `&`.
 
@@ -127,7 +127,7 @@ pd.pivot_table(
 ```
 :::
 
-### Add totals and plot the pivot table
+### 6. Add totals and plot the pivot table
 
 Store the pivot table in a DataFrame, add a total row, and make a bar chart.
 
@@ -154,7 +154,7 @@ pivot_df.plot(kind="bar")
 ```
 :::
 
-### Use multiple row dimensions
+### 7. Use multiple row dimensions
 
 Create a hierarchical row index using year and region, with products as columns (remember to remove the year filter).
 
@@ -296,7 +296,7 @@ insurance_counts.plot(kind="bar")
 
 {{< pagebreak >}}
 
-## Chipotle orders analysis
+### 1. Analyze Chipotle orders
 
 Use `Chipotle.csv` to inspect the order data, summarize orders and items, calculate revenue, filter for particular products, and create charts.
 
@@ -308,7 +308,7 @@ Use `Chipotle.csv` to inspect the order data, summarize orders and items, calcul
 
 {{< pagebreak >}}
 
-## Florida home-sales analysis
+### 1. Analyze Florida home sales
 
 Use `Homes_Florida.xlsx` to calculate transaction profits, summarize and plot profits, filter and count properties, compare agencies, inspect correlations, and build price forecasts.
 
@@ -320,13 +320,13 @@ Use `Homes_Florida.xlsx` to calculate transaction profits, summarize and plot pr
 
 {{< needspace 15 >}}
 
-### In-class exercises on interactive formula programs
+## In-class exercises on interactive formula programs
 
 ::: {.callout-warning title="Important"}
 `input()` returns a `string` type, so convert entered values to `int` or `float` before calculating. These programs are shown as runnable scripts rather than executed in the page. Since they use `input()`, they need values entered when you run them, so no output appears directly below the examples. Use the [Test your program table](#test-your-program) at the end of this section to check your results.
 :::
 
-#### Calculate the area of a circle
+### 1. Calculate the area of a circle
 
 Ask for a radius and calculate the circle's area.
 
@@ -336,7 +336,7 @@ Ask for a radius and calculate the circle's area.
 ```
 :::
 
-#### Convert currency
+### 2. Convert currency
 
 Ask for an amount and exchange rate, then calculate the converted amount.
 
@@ -348,7 +348,7 @@ Ask for an amount and exchange rate, then calculate the converted amount.
 
 {{< needspace 5 >}}
 
-#### Calculate distance
+### 3. Calculate distance
 
 Ask for two pairs of coordinates and calculate the approximate distance between them.
 
@@ -358,7 +358,7 @@ Ask for two pairs of coordinates and calculate the approximate distance between 
 ```
 :::
 
-#### Calculate travel time (take-home)
+### 4. Calculate travel time (take-home)
 
 Use speed and distance to calculate the time needed for a trip.
 
@@ -370,7 +370,7 @@ Use speed and distance to calculate the time needed for a trip.
 
 {{< needspace 10 >}}
 
-#### Calculate fuel consumption (take-home)
+### 5. Calculate fuel consumption (take-home)
 
 Calculate fuel consumption in liters per 100 kilometers from distance driven and fuel added.
 
@@ -382,7 +382,7 @@ Calculate fuel consumption in liters per 100 kilometers from distance driven and
 
 {{< needspace 10 >}}
 
-#### Calculate the annual loan payment (take-home)
+### 6. Calculate the annual loan payment (take-home)
 
 Convert the entered percentage rate to a decimal and calculate the annual payment for an annuity loan.
 
@@ -392,7 +392,7 @@ Convert the entered percentage rate to a decimal and calculate the annual paymen
 ```
 :::
 
-### Test your program
+## Test your program
 
 Run each script with the sample inputs and compare your result with the expected value. Your output formatting may differ.
 

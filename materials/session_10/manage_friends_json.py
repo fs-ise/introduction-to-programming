@@ -39,6 +39,8 @@ friends["friend1"]["likes"].append("reading")
 
 del friends["friend3"]["age"]
 
+friends["friend2"]["likes"].remove("skiing")
+
 del friends["friend1"]
 
 file = open("friends.db", "w")

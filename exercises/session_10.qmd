@@ -55,28 +55,6 @@ while seat_index < len(seat_statuses):
 Predict the output of each loop before running it. How does `break` change the
 first output compared with `continue`?
 
-{{< pagebreak >}}
-
-These are typical exam questions. Predict the output:
-
-```python
-for character in "string":
-    if character == "i":
-        break
-    print(character)
-
-print("The end")
-```
-
-```python
-for character in "string":
-    if character == "i":
-        continue
-    print(character)
-
-print("The end")
-```
-
 {{< needspace 15 >}}
 
 ## Exercises on loop termination
@@ -197,9 +175,9 @@ function return, and how is the return value calculated?
 
 {{< needspace 15 >}}
 
-### Exercises on functions
+## Exercises on functions
 
-#### Count digits
+### 1. Count digits
 
 Write a function that counts the digits in a positive integer. The provided
 program compares counting after converting the number to a string with counting
@@ -209,7 +187,7 @@ by repeated integer division.
 {{< include ../materials/session_10/count_digits.py >}}
 ```
 
-#### Calculate a factorial
+### 2. Calculate a factorial
 
 Write a function that calculates `n!` for a non-negative integer `n`. Recall that
 `0!` is 1.
@@ -220,7 +198,7 @@ Write a function that calculates `n!` for a non-negative integer `n`. Recall tha
 
 {{< needspace 15 >}}
 
-#### Calculate combinations
+### 3. Calculate combinations
 
 Use the factorial function to calculate the number of ways to choose `k` items
 from `n`. Assume `n` and `k` are integers with `0 <= k <= n`.
@@ -231,7 +209,7 @@ from `n`. Assume `n` and `k` are integers with `0 <= k <= n`.
 
 {{< needspace 15 >}}
 
-#### Simulate a slot machine (take-home)
+### 4. Simulate a slot machine (take-home)
 
 Use a function to generate three numbers and report whether they match. The
 existing script contains several versions of the simulation; use it as an
@@ -243,9 +221,9 @@ optional extension rather than a core exercise.
 
 {{< pagebreak >}}
 
-### Take-home function exercises
+## Take-home function exercises
 
-#### Multiply values in a list (take-home)
+### 1. Multiply values in a list (take-home)
 
 Write a function that returns the product of all values in a list.
 
@@ -253,7 +231,7 @@ Write a function that returns the product of all values in a list.
 {{< include ../materials/session_10/multiply_list_values.py >}}
 ```
 
-#### Check for a Harshad number (take-home)
+### 2. Check for a Harshad number (take-home)
 
 A positive integer is a Harshad number if it is divisible by the sum of its
 digits. Write a function that returns `True` when the entered positive integer
@@ -267,7 +245,7 @@ is a Harshad number and `False` otherwise.
 
 ## External modules
 
-### Create a module from the factorial function
+### 1. Create a module from the factorial function
 
 A module is a Python file that contains reusable code. Save the factorial function in `math_functions.py`.
 This function can now be imported and used in our original script:

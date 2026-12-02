@@ -209,7 +209,7 @@ Join two entered strings with a space. Print the combined string, its length, se
 ```
 :::
 
-### IBAN check digits
+### 4. Calculate IBAN check digits
 
 Enter the account number, bank code, and numeric country code. Combine them with the `"00"` placeholder, calculate the check digits, and print the result. Country-code conversion is outside the scope of this exercise.
 

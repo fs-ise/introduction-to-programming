@@ -26,9 +26,6 @@ written as Python comments. Save your work in this file.
 
 Download the [Python exercise file](../materials/session_11/analyze_synthetic_sales.py)
 and the [synthetic sales time-series data](../materials/data/synthetic_sales_timeseries.csv).
-If downloaded separately, place the script in `materials/session_11` and the
-CSV in `materials/data`. In Spyder, set the working directory to
-`materials/session_11` before running the script so it can find the data file.
 
 ```python
 {{< include ../materials/session_11/analyze_synthetic_sales.py >}}
@@ -37,6 +34,8 @@ CSV in `materials/data`. In Spyder, set the working directory to
 :::
 
 ::: {.sol}
+
+## Solutions
 
 ```{python}
 #| echo: false
