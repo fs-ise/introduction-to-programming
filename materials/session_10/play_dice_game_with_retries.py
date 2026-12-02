@@ -19,7 +19,7 @@ while play_again:
         print("You have won!!! It's a double", dice1)
         payout = stake * dice1
         print("You get", payout, "Euro!")
-        play_again = bool(int(input("Would you like to continue? 1=yes, 0=no: ")))
+        play_again = ("Would you like to play again? 1=yes, 0=no: ") == "1"
         if play_again:
             stake = payout
     else:

@@ -1,8 +1,6 @@
 ---
 title: "Session 06 — Statistics, Charts, Filtering, Grouping with Pandas"
 date: ""
-shortcodes:
-  - ../_extensions/needspace/needspace.lua
 execute:
   echo: true
   warning: false

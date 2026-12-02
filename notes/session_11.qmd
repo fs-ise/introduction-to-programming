@@ -5,12 +5,13 @@ slide_range: "134–159"
 event_id: null
 execute:
   cache: true
+jupyter: python3
 ---
 
 Notes:
 
 - TODO: prep scenario for AI demonstration, test API 
-- TODO: summarize materials that must be uploaded (provided to students)
+- Upload: `sales data synthetic` and `session 11 assignment`.
 - Prepare API key for the LLM illustration
 - Keep the LLM API illustration instructor-led (no student coding); students do not need API credentials.
 - Frankfurter's public API requires no API key. Its rates are daily reference rates, not live trading prices.
@@ -54,7 +55,13 @@ We will cover the Pandas time-series material toward the end of the session.
 We will start with repetition and additional exercises close to the exam level.
 :::
 
-### Start with exam-level repetition
+```{python}
+#| include: false
+
+import os
+
+os.chdir("../materials/session_11")
+```
 
 Use the [Session 11 exercise](../exercises/session_11.qmd) and its
 [Python file](../materials/session_11/analyze_synthetic_sales.py) with the
@@ -64,40 +71,68 @@ dataset contains 5,000 observations across four regions and five products.
 In Spyder, use `materials/session_11` as the working directory, as directed on
 the exercise sheet.
 
-```python
+### 1. Load and preview the data
+
+```{python}
 import pandas as pd
 
 sales = pd.read_csv(
     "../data/synthetic_sales_timeseries.csv",
-    parse_dates=["date"],
 )
+sales["date"] = pd.to_datetime(sales["date"])
 sales.head()
+```
+
+Explain that `pd.to_datetime()` converts the `date` column to datetime values.
+
+### 2. Explore the DataFrame
+
+```{python}
 sales.shape
+```
+
+```{python}
 list(sales.columns)
+```
+
+```{python}
 sales.dtypes
 ```
 
-Explain that `parse_dates=["date"]` reads the date column as dates. Ask students
-to predict the shapes and output types before displaying them.
+Ask students to predict the shape, column names, and data types before displaying
+them.
+
+### 3. Select rows and columns with `iloc` and `loc`
 
 Review positional and label-based selection using the same rows and columns as
 the exercise:
 
-```python
+```{python}
 sales.iloc[0:5, [0, 2, 3]]
+```
+
+```{python}
 sales.loc[0:4, ["date", "product", "turnover"]]
 ```
 
 Point out that `iloc` uses positions and excludes its stop value, while `loc`
-uses labels and includes its stop label. For a short exam-style variation, ask
-students to select a different combination of columns with each method.
+uses labels and includes its stop label. As an optional exam-style variation,
+ask students to select a different combination of columns with each method.
 
-Continue with the aggregation tasks. Ask students to compare total turnover by
-region with a pivot table of turnover by region and product:
+### 4. Calculate total turnover by region
 
-```python
+Calculate total turnover for each region:
+
+```{python}
 sales.groupby("region")["turnover"].sum()
+```
 
+### 5. Create a pivot table
+
+Compare the regional totals with a pivot table of turnover by region and
+product:
+
+```{python}
 pd.pivot_table(
     sales,
     index="region",
@@ -107,105 +142,126 @@ pd.pivot_table(
 )
 ```
 
-As an additional exam-level variation, have students group by product instead
-of region and explain how changing the pivot-table index or columns changes the
+As an optional exam-level variation, have students group by product instead of
+region and explain how changing the pivot-table index or columns changes the
 result.
 
-### Later in the session: moving averages with Pandas
+### 6. Select the North region's Laptop time series
 
-Return to tasks 6–9 toward the end of the session. Select the North region's
+Return to tasks 6–10 toward the end of the session. Select the North region's
 Laptop observations, retaining only date and turnover. The selected rows are
 already chronological.
 
-```python
+```{python}
 time_series = sales.loc[
     (sales["region"] == "North") & (sales["product"] == "Laptop"),
     ["date", "turnover"],
 ]
+time_series.shape
+```
+
+```{python}
 time_series.head()
 ```
 
-For the loop, leave the first nine moving-average values empty because there is
-not yet a complete ten-observation window. Store each average in the row of the
-last observation in its window:
+### 7. Calculate a moving average with a loop
 
-```python
-loop_averages = []
+Initialize `MA10_loop` with empty values. Starting at row 9, calculate the mean
+of the current row and the preceding nine turnover values, and store it in the
+row at the end of that ten-observation window:
 
-for row in range(len(time_series)):
-    if row < 9:
-        loop_averages.append(None)
-    else:
-        window = time_series["turnover"].iloc[row - 9 : row + 1]
-        loop_averages.append(window.mean())
+```{python}
+n = 10
+time_series["MA10_loop"] = None
 
-time_series["MA10_loop"] = loop_averages
+for row in range(n - 1, len(time_series)):
+    # Note: MA10_loop is column index 2.
+    time_series.iloc[row, 2] = time_series["turnover"].iloc[
+        row - n + 1 : row + 1
+    ].mean()
+
+first_average = time_series.iloc[n - 1, 2]
+first_ten_mean = time_series["turnover"].iloc[0:10].mean()
+
+first_average
+```
+
+```{python}
+first_ten_mean
+```
+
+```{python}
+first_average == first_ten_mean
+```
+
+```{python}
 time_series[["date", "turnover", "MA10_loop"]].head(15)
 ```
 
-Check the alignment by comparing the first moving average with the mean of the
-first ten turnover values:
+### 8. Calculate the moving average with a function
 
-```python
-first_average = loop_averages[9]
-first_ten_mean = time_series["turnover"].iloc[0:10].mean()
+The function extension returns the `MA10_loop` Series, with the first nine
+values empty. Its flexible window size is an advanced task beyond the exam
+materials:
 
-print("First moving average:", first_average)
-print("Mean of the first ten observations:", first_ten_mean)
-```
-
-The function extension returns one value per row, with the first nine values
-empty. Its flexible window size is an advanced task beyond the exam materials:
-
-```python
+```{python}
 def calculate_moving_average(data_frame, window_size):
-    moving_averages = []
+    data_frame["MA10_loop"] = None
 
-    for row in range(len(data_frame)):
-        if row < window_size - 1:
-            moving_averages.append(None)
-        else:
-            first_row = row - window_size + 1
-            window = data_frame["turnover"].iloc[first_row : row + 1]
-            moving_averages.append(window.mean())
+    for row in range(window_size - 1, len(data_frame)):
+        # Note: MA10_loop is column index 2.
+        data_frame.iloc[row, 2] = data_frame["turnover"].iloc[
+            row - window_size + 1 : row + 1
+        ].mean()
 
-    return moving_averages
+    return data_frame["MA10_loop"]
 
 
 time_series["MA10_function"] = calculate_moving_average(time_series, 10)
 time_series[["MA10_loop", "MA10_function"]].head(15)
 ```
 
-Next, find three consecutive observations where turnover is above its
-corresponding moving average. This loop displays the first run it finds:
+{{< needspace 20 >}}
 
-```python
-for row in range(9, len(time_series) - 2):
-    first_above = (
+### 9. Mark consecutive observations above the moving average
+
+Mark observations where turnover is above its moving average, then mark the
+current observation when it and the preceding observation are both above their
+moving averages. The first nine rows have no moving average, so they remain
+False in `above_MA10`. Row 10 is the first row that can be marked in
+`two_above_MA10`:
+
+```{python}
+time_series["above_MA10"] = False
+
+for row in range(9, len(time_series)):
+    if (
         time_series["turnover"].iloc[row]
         > time_series["MA10_function"].iloc[row]
-    )
-    second_above = (
-        time_series["turnover"].iloc[row + 1]
-        > time_series["MA10_function"].iloc[row + 1]
-    )
-    third_above = (
-        time_series["turnover"].iloc[row + 2]
-        > time_series["MA10_function"].iloc[row + 2]
-    )
+    ):
+        # Note: above_MA10 is column index 4.
+        time_series.iloc[row, 4] = True
 
-    if first_above and second_above and third_above:
-        print(
-            time_series[["date", "turnover", "MA10_function"]].iloc[
-                row : row + 3
-            ]
-        )
-        break
+time_series["two_above_MA10"] = False
+
+for row in range(10, len(time_series)):
+    if (
+        time_series["above_MA10"].iloc[row]
+        and time_series["above_MA10"].iloc[row - 1]
+    ):
+        # Note: two_above_MA10 is the last column.
+        time_series.iloc[row, -1] = True
+
+time_series[time_series["two_above_MA10"]]
 ```
+
+{{< needspace 20 >}}
+
+### 10. Plot turnover and its moving average
 
 Finish by plotting turnover and its moving average against date:
 
-```python
+```{python}
 time_series.plot(
     x="date",
     y=["turnover", "MA10_function"],
@@ -214,14 +270,11 @@ time_series.plot(
 )
 ```
 
-Review the [exercise solution](../exercises/session_11.qmd) for any tasks
-students did not complete during the guided work.
-
-{{< needspace 10 >}}
-
 ::: {.teaching-break}
 Break — 15 minutes
 :::
+
+{{< pagebreak >}}
 
 ## APIs — from business relevance to practical application
 
@@ -305,8 +358,8 @@ uses the returned value.
 
 ### Informational API: exchange rates with Frankfurter (20 minutes)
 
-[Frankfurter API documentation](https://frankfurter.dev/). The public API
-requires no API key. Use a fixed date range so the example is repeatable.
+[Frankfurter API documentation](https://frankfurter.dev/).
+The public API requires no API key.
 
 ```{python}
 import requests
@@ -335,24 +388,27 @@ Connect each line to the request–response diagram:
 
 Convert the returned records into a DataFrame and plot the rate:
 
-```{python}
+```python
 rates = pd.DataFrame(data)
 rates.head()
 rates.plot(x="date", y="rate", rot=45)
 ```
 
-The service provides daily reference rates, not live trading quotes. It does
-not provide a currency-conversion endpoint; Python can use the returned rate in
-its own calculation, for example `100 * rates["rate"]` for the USD value of
-100 EUR on each date.
+```{python}
+#| echo: false
+rates = pd.DataFrame(data)
+rates.plot(x="date", y="rate", rot=45, figsize=(6, 3))
+```
 
-**Student exercise — adapt the same request:**
+::: {.callout-tip title="Student exercise — adapt the same request"}
 
 - Change the quote currency from USD to GBP and rerun the request.
 - Keep the DataFrame and chart steps, then explain what one unit of the rate
   represents.
 - Optional: change the date range or calculate the value of 100 EUR using the
   returned rate.
+
+:::
 
 This exercise fits within the 20-minute informational-API segment. The first
 part is instructor-led; students then make one small change and interpret the
@@ -464,7 +520,7 @@ support programmers themselves.
 
 ### Closing perspective: APIs as building blocks (5 minutes)
 
-![](../images/overview_apis.png){width=80%}
+![](../images/overview_apis.png){width=50%}
 
 Return to the enterprise system illustration and connect both
 examples to the broader possibilities of system integration.

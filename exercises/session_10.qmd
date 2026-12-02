@@ -1,8 +1,6 @@
 ---
 title: "Session 10 — Loop Control, Dictionaries, and Functions"
 date: ""
-shortcodes:
-  - ../_extensions/needspace/needspace.lua
 execute:
   echo: true
   warning: false
@@ -33,7 +31,9 @@ for seat_status in seat_statuses:
 ```
 
 What happens if every seat is taken? Trace the loop and identify what each
-statement does. In particular, the `while` version must advance its index before
+statement does.
+
+Next, we implement it using a `while` loop, which must advance its index before
 `continue` so that it moves on to the next seat:
 
 ```python
@@ -52,8 +52,7 @@ while seat_index < len(seat_statuses):
     break
 ```
 
-Predict the output of each loop before running it. How does `break` change the
-first output compared with `continue`?
+Predict the output of each loop before running it.
 
 {{< needspace 15 >}}
 
@@ -187,7 +186,26 @@ by repeated integer division.
 {{< include ../materials/session_10/count_digits.py >}}
 ```
 
-### 2. Calculate a factorial
+### 2. Multiply values in a list (take-home)
+
+Write a function that returns the product of all values in a list.
+
+```python
+{{< include ../materials/session_10/multiply_list_values.py >}}
+```
+
+### 3. Check for a Harshad number (take-home)
+
+A positive integer is a Harshad number if it is divisible by the sum of its
+digits. Write a function that returns `True` when the entered positive integer
+is a Harshad number and `False` otherwise.
+
+```python
+{{< include ../materials/session_10/check_harshad_number.py >}}
+```
+
+
+### 4. Calculate a factorial
 
 Write a function that calculates `n!` for a non-negative integer `n`. Recall that
 `0!` is 1.
@@ -198,7 +216,7 @@ Write a function that calculates `n!` for a non-negative integer `n`. Recall tha
 
 {{< needspace 15 >}}
 
-### 3. Calculate combinations
+### 5. Calculate combinations
 
 Use the factorial function to calculate the number of ways to choose `k` items
 from `n`. Assume `n` and `k` are integers with `0 <= k <= n`.
@@ -209,7 +227,7 @@ from `n`. Assume `n` and `k` are integers with `0 <= k <= n`.
 
 {{< needspace 15 >}}
 
-### 4. Simulate a slot machine (take-home)
+### 6. Simulate a slot machine (take-home)
 
 Use a function to generate three numbers and report whether they match. The
 existing script contains several versions of the simulation; use it as an
@@ -219,33 +237,12 @@ optional extension rather than a core exercise.
 {{< include ../materials/session_10/simulate_slot_machine.py >}}
 ```
 
-{{< pagebreak >}}
-
-## Take-home function exercises
-
-### 1. Multiply values in a list (take-home)
-
-Write a function that returns the product of all values in a list.
-
-```python
-{{< include ../materials/session_10/multiply_list_values.py >}}
-```
-
-### 2. Check for a Harshad number (take-home)
-
-A positive integer is a Harshad number if it is divisible by the sum of its
-digits. Write a function that returns `True` when the entered positive integer
-is a Harshad number and `False` otherwise.
-
-```python
-{{< include ../materials/session_10/check_harshad_number.py >}}
-```
 
 {{< pagebreak >}}
 
 ## External modules
 
-### 1. Create a module from the factorial function
+### Create a module from the factorial function
 
 A module is a Python file that contains reusable code. Save the factorial function in `math_functions.py`.
 This function can now be imported and used in our original script:

@@ -1,8 +1,6 @@
 ---
 title: "Session 08 — Sequences and Conditionals"
 date: ""
-shortcodes:
-  - ../_extensions/needspace/needspace.lua
 execute:
   echo: true
   warning: false

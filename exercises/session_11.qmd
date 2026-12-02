@@ -35,8 +35,6 @@ and the [synthetic sales time-series data](../materials/data/synthetic_sales_tim
 
 ::: {.sol}
 
-## Solutions
-
 ```{python}
 #| echo: false
 
@@ -47,14 +45,14 @@ pd.options.display.float_format = "{:.2f}".format
 
 ### 1. Load and preview the data
 
-The `parse_dates=["date"]` argument tells `read_csv()` to read the `date`
-column as dates.
+After reading the file, use `pd.to_datetime()` to convert the `date` column to
+datetime values.
 
 ```{python}
 sales = pd.read_csv(
     "../materials/data/synthetic_sales_timeseries.csv",
-    parse_dates=["date"],
 )
+sales["date"] = pd.to_datetime(sales["date"])
 sales.head()
 ```
 
@@ -66,6 +64,8 @@ print("Column names:", list(sales.columns))
 print("Data types:")
 print(sales.dtypes)
 ```
+
+{{< needspace 15 >}}
 
 ### 3. Select rows and columns with `iloc` and `loc`
 
@@ -88,6 +88,8 @@ the stop label (`4`).
 sales.groupby("region")["turnover"].sum()
 ```
 
+{{< needspace 15 >}}
+
 ### 5. Create a pivot table
 
 ```{python}
@@ -102,15 +104,21 @@ pd.pivot_table(
 
 ### 6. Select the North region's Laptop time series
 
+Keep only the date and turnover columns, and sort the selected observations by
+date.
+
 ```{python}
 time_series = sales.loc[
     (sales["region"] == "North") & (sales["product"] == "Laptop"),
     ["date", "turnover"],
 ]
+time_series = time_series.sort_values("date")
 
 print("Shape:", time_series.shape)
 time_series.head()
 ```
+
+{{< needspace 20 >}}
 
 ### 7. Calculate a moving average with a loop
 
@@ -119,84 +127,92 @@ average. Each average is stored in the row of the last observation in its
 ten-row window.
 
 ```{python}
-loop_averages = []
+time_series["MA10"] = None
+n = 10
 
-for row in range(len(time_series)):
-    if row < 9:
-        loop_averages.append(None)
-    else:
-        window = time_series["turnover"].iloc[row - 9 : row + 1]
-        loop_averages.append(window.mean())
+for row in range(n - 1, len(time_series)):
+    # Note: MA10 is column index 2.
+    time_series.iloc[row, 2] = time_series["turnover"].iloc[row - n + 1 : row + 1].mean()
 
-time_series["MA10_loop"] = loop_averages
+first_average = time_series.iloc[n - 1, 2]
 
-first_average = loop_averages[9]
 first_ten_mean = time_series["turnover"].iloc[0:10].mean()
 
 print("First moving average:", first_average)
 print("Mean of the first ten observations:", first_ten_mean)
 print("Values match:", first_average == first_ten_mean)
-time_series[["date", "turnover", "MA10_loop"]].head(15)
+time_series[["date", "turnover", "MA10"]].head(15)
 ```
+
+{{< needspace 20 >}}
 
 ### 8. Calculate the moving average with a function
 
 The function accepts a window size, making it reusable for different window
-sizes. This flexibility is an advanced task beyond the exam materials.
+sizes. This is an advanced task beyond the exam materials. It
+recalculates the values directly in the existing `MA10` column, overwriting
+the values calculated by the loop above.
 
 ```{python}
 def calculate_moving_average(data_frame, window_size):
-    moving_averages = []
+    data_frame["MA10"] = None
 
-    for row in range(len(data_frame)):
-        if row < window_size - 1:
-            moving_averages.append(None)
-        else:
-            first_row = row - window_size + 1
-            window = data_frame["turnover"].iloc[first_row : row + 1]
-            moving_averages.append(window.mean())
+    for row in range(window_size - 1, len(data_frame)):
+        # Note: MA10 is column index 2.
+        data_frame.iloc[row, 2] = data_frame["turnover"].iloc[
+            row - window_size + 1 : row + 1
+        ].mean()
 
-    return moving_averages
+    return data_frame["MA10"]
 
+calculate_moving_average(time_series, 10)
 
-time_series["MA10_function"] = calculate_moving_average(time_series, 10)
-
-time_series[["MA10_loop", "MA10_function"]].head(15)
+time_series[["MA10"]].head(15)
 ```
 
-Find the first three consecutive observations that are each above their
-corresponding moving average:
+{{< needspace 20 >}}
+
+### 9. Mark consecutive observations above the moving average
+
+Create a Boolean column marking observations where turnover
+has been above its moving average for two consecutive observations
+(the current observation and the preceding one):
 
 ```{python}
-for row in range(9, len(time_series) - 2):
-    first_above = (
-        time_series["turnover"].iloc[row]
-        > time_series["MA10_function"].iloc[row]
-    )
-    second_above = (
-        time_series["turnover"].iloc[row + 1]
-        > time_series["MA10_function"].iloc[row + 1]
-    )
-    third_above = (
-        time_series["turnover"].iloc[row + 2]
-        > time_series["MA10_function"].iloc[row + 2]
-    )
+time_series["above_MA10"] = False
 
-    if first_above and second_above and third_above:
-        print(
-            time_series[["date", "turnover", "MA10_function"]].iloc[
-                row : row + 3
-            ]
-        )
-        break
+# Row 9 is the first with a moving average.
+for row in range(9, len(time_series)):
+    if time_series["turnover"].iloc[row] > time_series["MA10"].iloc[row]:
+        # Note: above_MA10 is column index 3.
+        time_series.iloc[row, 3] = True
+
+time_series["two_above_MA10"] = False
+
+# Row 10 is the first with a preceding row that also has a moving average.
+for row in range(10, len(time_series)):
+    if (
+        time_series["above_MA10"].iloc[row]
+        and time_series["above_MA10"].iloc[row - 1]
+    ):
+        # Note: two_above_MA10 is the last column.
+        time_series.iloc[row, -1] = True
 ```
 
-### 9. Plot turnover and its moving average
+Display the marked observations:
+
+```{python}
+print(time_series[time_series["two_above_MA10"]])
+```
+
+{{< needspace 20 >}}
+
+### 10. Plot turnover and its moving average
 
 ```{python}
 time_series.plot(
     x="date",
-    y=["turnover", "MA10_function"],
+    y=["turnover", "MA10"],
     title="North region Laptop turnover",
     rot=45,
 )

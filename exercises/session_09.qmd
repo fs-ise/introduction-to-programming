@@ -1,8 +1,6 @@
 ---
 title: "Session 09 — For and While Loops"
 date: ""
-shortcodes:
-  - ../_extensions/needspace/needspace.lua
 execute:
   echo: true
   warning: false

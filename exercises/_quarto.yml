@@ -1,3 +1,5 @@
+shortcodes:
+  - ../_extensions/needspace/needspace.lua
 project:
   type: default
   output-dir: ../_site/exercises

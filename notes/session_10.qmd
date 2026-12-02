@@ -106,7 +106,7 @@ while seat_index < len(seat_statuses):
         continue
 
     print("Assigning the first free seat")
-    break)
+    break
 ```
 
 **Predict the output of these code blocks**
@@ -218,6 +218,10 @@ axes they have used: a label identifies the value or row of interest. Keep this
 as a brief verbal connection, with no additional code example; a Pandas index
 is not simply a Python dictionary.
 :::
+
+## Slide 133 — Friends-dictionary exercise (optional)
+
+[Python solution file](../materials/session_10/manage_friends_json.py)
 
 ::: {.teaching-break}
 Break — 10 minutes
