@@ -5,6 +5,7 @@ project:
 metadata-files:
   - course.yml
 quarto-required: ">=1.8.0"
+syntax-highlighting: github
 filters:
   - scripts/mermaid_style.lua
 website:
@@ -32,6 +33,7 @@ format:
     theme: cosmo
     toc: false
     css:
+      - assets/code-blocks.css
       - assets/styles.css
       - assets/mermaid.css
     include-after-body: assets/repo-actions-bottom.html

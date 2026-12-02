@@ -5,7 +5,25 @@ sidebar: false
 
 If Spyder crashes when starting after a macOS update, its Qt packages may be incompatible with the updated system. A workaround reported in class is to create a separate Conda environment for Spyder and launch Spyder from that environment. This keeps the course environment unchanged.
 
-Open Terminal where Conda is available and create the environment:
+On macOS, open Terminal:
+
+1. Press **⌘ + Space** to open Spotlight.
+2. Type `Terminal` and press Enter.
+3. Check whether Conda is available:
+
+   ```bash
+   conda --version
+   ```
+
+4. If a version number appears, continue with the Conda commands below.
+
+If you see `conda: command not found` and installed Anaconda in its default system-wide location, run:
+
+```bash
+source /opt/anaconda3/bin/activate
+```
+
+Once Conda is available, create the environment:
 
 ```bash
 conda create -n spyder-env -y spyder \
@@ -23,5 +41,3 @@ spyder
 If you use Anaconda Navigator, select `spyder-env` before launching Spyder. The version constraints above are from a reported workaround and may need updating as Qt packages change. If Conda cannot create the environment or Spyder still crashes, ask the instructor for help rather than changing the existing course environment.
 
 See the related [Spyder issue report #26508](https://github.com/spyder-ide/spyder/issues/26508), which documents a launch crash on macOS 26.7.3 with Qt 6.11 in the crash report.
-
-[← Student guide](../student_guide.qmd)

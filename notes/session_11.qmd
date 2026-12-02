@@ -1,165 +1,588 @@
 ---
 title: "Session 11/Python 8: Pandas automation and web APIs"
 session_id: session-11
-slide_range: "137–159"
+slide_range: "134–159"
 event_id: null
+execute:
+  cache: true
 ---
-
-TODO: prepare (split) `explore_rest_apis.py`
 
 Notes:
 
-- Alpha Vantage keys: PR shares them later.
-- Klausur: Pandas-Teil ist "Pure pandas" (keine Kombination mit Python)
-- JSON: relevance (apps, ...)
-- API examples: depending on remaining time.
+- TODO: prep scenario for AI demonstration, test API 
+- TODO: summarize materials that must be uploaded (provided to students)
+- Prepare API key for the LLM illustration
+- Keep the LLM API illustration instructor-led (no student coding); students do not need API credentials.
+- Frankfurter's public API requires no API key. Its rates are daily reference rates, not live trading prices.
 
 ## macOS: Spyder crashes after an update
 
-Direct students to the [Spyder macOS troubleshooting guide](https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html) for the separate-environment workaround. The guide includes a link to the related issue report.
+[Spyder macOS troubleshooting guide](https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html) for the separate-environment workaround:
 
 {{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html width=180 height=180 >}}
-
-Keep API examples non-executable in rendered notes and select them according to the remaining class time.
 
 ```{mermaid}
 %%| fig-width: 6
 
 flowchart
 
-  subgraph AFTER_BREAK["<b>After break: JSON and APIs</b>"]
+  subgraph AFTER_BREAK["<b>APIs, AI, and Exam Prep</b>"]
     direction TB
-    B1["<b>💻 Exercise: JSON stock data</b> (30 min)"]
-    B2["<b>💻 Exercise: Cryptocurrency data</b> (30 min)"]
-    B3["<b>Optional weather API demo</b> (22 min)"]
-    B4["<b>API review and exam scope</b> (8 min)"]
-    B1 --> B2 --> B3 --> B4
+    B1["<b>API motivation: enterprise illustration and how an API works</b> (20 min)"]
+    B2["<b>Informational API: Frankfurter</b> (20 min) · demo and exercise"]
+    B3["<b>AI as a service</b> (10 min) · instructor demonstration"]
+    B4["<b>Closing perspectives on AI-assistend programming</b> (20 min)"]
+    B5["<b>Student questions and exam preparation</b> (15 min)"]
+    B1 --> B2 --> B3 --> B4 --> B5
   end
 
-  subgraph BEFORE_BREAK["<b>Before break: Loops, functions, and REST</b>"]
+  subgraph BEFORE_BREAK["<b>Python and Pandas</b>"]
     direction TB
-    A1["<b>Moving averages with loops</b> (20 min) · Stockprice.csv"]
-    A2["<b>Semivariance functions</b> (15 min)"]
-    A3["<b>Demo: REST and JSON</b> (15 min) · explore_rest_apis.py"]
-    A4["<b>💻 Exercise: Mercedes-Benz stock data</b> (18 min)"]
-    A5["<b>💻 Exercise: Stock-price collection</b> (20 min) · Stocks.csv"]
-    A6["<b>API troubleshooting</b> (2 min)"]
-    A1 --> A2 --> A3 --> A4 --> A5 --> A6
+    A1["<b>Exercise: Connect Python and Pandas</b> (60 min)"]
+    A2["<b>Solutions"]
+    A1 <-->|For each task| A2
   end
 
 ```
 
 {{< pagebreak >}}
 
-## Slide 137 — Calculate a moving average with a loop
+## Python with Pandas — automate DataFrame operations
 
-The loop calculates the mean of the preceding ten observations and writes it into the `MA10` column. The first ten positions remain empty because no complete ten-observation window is available.
+::: {.callout-note title="Opening announcement"}
 
-::: {.teaching-file}
-[In-class demo]{.teaching-label .teaching-label-demo} [`../materials/data/Stockprice.csv`](../materials/data/Stockprice.csv){.teaching-button .teaching-button-demo}
+Tell students: “We will cover the Pandas time-series material toward the end of
+the session. We will start with repetition and additional exercises close to
+the exam level.”
+
 :::
+
+### Start with exam-level repetition
+
+Use the [Session 11 exercise](../exercises/session_11.qmd) and its
+[Python file](../materials/session_11/analyze_synthetic_sales.py) with the
+synthetic sales dataset. Start with tasks 1–5 as review of reading and
+inspecting data, selecting rows and columns, grouping, and pivot tables. The
+dataset contains 5,000 observations across four regions and five products.
+In Spyder, use `materials/session_11` as the working directory, as directed on
+the exercise sheet.
 
 ```python
 import pandas as pd
 
-data = pd.read_csv("data/Stockprice.csv")
-data.head()
+sales = pd.read_csv(
+    "../data/synthetic_sales_timeseries.csv",
+    parse_dates=["date"],
+)
+sales.head()
+sales.shape
+list(sales.columns)
+sales.dtypes
+```
 
-data['MA10'] = None
-n = 10
+Explain that `parse_dates=["date"]` reads the date column as dates. Ask students
+to predict the shapes and output types before displaying them.
 
-for i in range(n, len(data)):
-    data.iloc[i, 2] = data.iloc[(i - n):i, 1].mean()
+Review positional and label-based selection using the same rows and columns as
+the exercise:
 
-data.head()
-data.head(15)
+```python
+sales.iloc[0:5, [0, 2, 3]]
+sales.loc[0:4, ["date", "product", "turnover"]]
+```
 
-data.plot(
-    y=['price', 'MA10'],
-    use_index=True,
+Point out that `iloc` uses positions and excludes its stop value, while `loc`
+uses labels and includes its stop label. For a short exam-style variation, ask
+students to select a different combination of columns with each method.
+
+Continue with the aggregation tasks. Ask students to compare total turnover by
+region with a pivot table of turnover by region and product:
+
+```python
+sales.groupby("region")["turnover"].sum()
+
+pd.pivot_table(
+    sales,
+    index="region",
+    columns="product",
+    values="turnover",
+    aggfunc="sum",
 )
 ```
 
-## Slide 138 — Define a semivariance function
+As an additional exam-level variation, have students group by product instead
+of region and explain how changing the pivot-table index or columns changes the
+result.
 
-Semivariance includes only observations below the mean. While migrating this fragment, the condition was corrected to compare the observed value (rather than its row position) with the average, and the accumulator was renamed so it does not shadow Python's built-in `sum()`.
+### Later in the session: moving averages with Pandas
+
+Return to tasks 6–9 toward the end of the session. Select the North region's
+Laptop observations, retaining only date and turnover. The selected rows are
+already chronological.
 
 ```python
-def semivariance(values):
-    average = values.mean()
-    squared_deviation_sum = 0
-    count = 0
-
-    for i in range(len(values)):
-        if values.iloc[i] < average:
-            squared_deviation_sum += (
-                values.iloc[i] - average
-            ) ** 2
-            count += 1
-
-    semivar = squared_deviation_sum / count
-    return semivar
-
-
-semivariance(data['price'])
+time_series = sales.loc[
+    (sales["region"] == "North") & (sales["product"] == "Laptop"),
+    ["date", "turnover"],
+]
+time_series.head()
 ```
 
+For the loop, leave the first nine moving-average values empty because there is
+not yet a complete ten-observation window. Store each average in the row of the
+last observation in its window:
+
+```python
+loop_averages = []
+
+for row in range(len(time_series)):
+    if row < 9:
+        loop_averages.append(None)
+    else:
+        window = time_series["turnover"].iloc[row - 9 : row + 1]
+        loop_averages.append(window.mean())
+
+time_series["MA10_loop"] = loop_averages
+time_series[["date", "turnover", "MA10_loop"]].head(15)
+```
+
+Check the alignment by comparing the first moving average with the mean of the
+first ten turnover values:
+
+```python
+first_average = loop_averages[9]
+first_ten_mean = time_series["turnover"].iloc[0:10].mean()
+
+print("First moving average:", first_average)
+print("Mean of the first ten observations:", first_ten_mean)
+```
+
+The function extension returns one value per row, with the first nine values
+empty. Its flexible window size is an advanced task beyond the exam materials:
+
+```python
+def calculate_moving_average(data_frame, window_size):
+    moving_averages = []
+
+    for row in range(len(data_frame)):
+        if row < window_size - 1:
+            moving_averages.append(None)
+        else:
+            first_row = row - window_size + 1
+            window = data_frame["turnover"].iloc[first_row : row + 1]
+            moving_averages.append(window.mean())
+
+    return moving_averages
+
+
+time_series["MA10_function"] = calculate_moving_average(time_series, 10)
+time_series[["MA10_loop", "MA10_function"]].head(15)
+```
+
+Next, find three consecutive observations where turnover is above its
+corresponding moving average. This loop displays the first run it finds:
+
+```python
+for row in range(9, len(time_series) - 2):
+    first_above = (
+        time_series["turnover"].iloc[row]
+        > time_series["MA10_function"].iloc[row]
+    )
+    second_above = (
+        time_series["turnover"].iloc[row + 1]
+        > time_series["MA10_function"].iloc[row + 1]
+    )
+    third_above = (
+        time_series["turnover"].iloc[row + 2]
+        > time_series["MA10_function"].iloc[row + 2]
+    )
+
+    if first_above and second_above and third_above:
+        print(
+            time_series[["date", "turnover", "MA10_function"]].iloc[
+                row : row + 3
+            ]
+        )
+        break
+```
+
+Finish by plotting turnover and its moving average against date:
+
+```python
+time_series.plot(
+    x="date",
+    y=["turnover", "MA10_function"],
+    title="North region Laptop turnover",
+    rot=45,
+)
+```
+
+Review the [exercise solution](../exercises/session_11.qmd) for any tasks
+students did not complete during the guided work.
+
 {{< needspace 10 >}}
-
-## General teaching notes
-
-{{< teaching-file ../materials/session_11/explore_rest_apis.py kind="demo" >}}
-
-- Explain why JSON is relevant to applications.
-- Choose API examples according to the remaining time.
-- Alpha Vantage keys will be shared later by PR.
-
-::: {.callout-warning title="API execution"}
-Do not execute API scripts while rendering these notes. They may require network access, API keys, or current external responses.
-:::
-
-::: {.callout-important title="Exam relevance"}
-The pandas portion of the exam is “pure pandas”; it does not combine pandas with the Python topics taught here.
-:::
-
-{{< needspace 10 >}}
-
-## Slide 143 — Stock-market API
-
-{{< teaching-file ../materials/session_11/analyze_mercedes_stock.py >}}
-
-{{< needspace 10 >}}
-
-## Slide 148 — Stock-price collection
-
-{{< teaching-file ../materials/session_11/update_stock_prices.py >}}
-
-::: {.teaching-file}
-[`../materials/data/Stocks.csv`](../materials/data/Stocks.csv){.teaching-button .teaching-button-exercise}
-:::
 
 ::: {.teaching-break}
-Break — 10 minutes
+Break — 15 minutes
 :::
 
-## Slide 152 — JSON data retrieval
+## APIs — from business relevance to practical application
 
-{{< teaching-file ../materials/session_11/analyze_mercedes_benz_stock_json.py >}}
+![](../images/overview_apis.png){width=80%}
 
-{{< needspace 10 >}}
+### Enterprise systems combine services (5 minutes)
 
-## Slide 155 — Cryptocurrency API analysis
+Start with the existing overview illustration. Read the central enterprise system
+as the coordinator of business logic, decisions, and human approval; it connects
+through APIs to services for inventory, AI, suppliers, logistics, payments, and
+email.
 
-{{< teaching-file ../materials/session_11/compare_cryptocurrency_returns.py >}}
+Emphasize that a modern information system does not have to implement every
+capability itself. It can access and combine capabilities that other systems
+provide. Use the illustration to distinguish three common purposes:
 
-{{< needspace 10 >}}
+- **Retrieve information:** check inventory availability or retrieve an exchange
+  rate.
+- **Use a computational capability:** ask an AI service to compare alternatives
+  or classify information.
+- **Initiate an action:** place an order, arrange a payment, track a shipment, or
+  send a confirmation.
 
-## Slide 159 — Weather API
+These are not mutually exclusive categories: one process can retrieve
+information, use it in a computation, and then initiate an action. Access may
+require authentication and permission, and some services charge for usage.
 
-- Configure and process the weather API example described in the exercise table.
-- No source filename is provided in the existing notes or material inventory.
+**Roadmap:** first use an informational service to retrieve exchange rates;
+inspect how its request and response work; then compare that with calling an AI
+service from a larger program.
 
-## Summary and announcements
+::: {.callout-note title="Install requests in Conda"}
+
+If `requests` is not installed in the course Conda environment, activate that
+environment and run:
+
+```bash
+conda install requests
+```
+
+:::
+
+### How an API request works (10 minutes)
+
+Zoom in from the enterprise picture to one program and one service. A person
+uses a user interface by clicking buttons and reading formatted pages. A
+program uses an API by sending a structured request and receiving data that it
+can process directly.
+
+Connect this to a Python function call students already know: a function is
+called with arguments and returns a value. Here, `requests.get(url)` is a
+function call too, but it sends a request over the network to a remote service;
+the returned `Response` object contains the service's reply.
+
+```{mermaid}
+sequenceDiagram
+  participant P as Python program
+  participant F as Frankfurter service
+  P->>F: HTTPS GET /v2/rates<br/>?from=...&to=...<br/>&base=EUR&quotes=USD
+  F->>F: Look up requested<br/>exchange rates
+  F-->>P: HTTP status (200 OK)<br/>and JSON response
+  P->>P: Decode JSON<br/>and use returned rates
+```
+
+Use the following example to name the parts of the interaction:
+
+- **Endpoint:** `/v2/rates` identifies the service resource being requested.
+- **Parameters:** the values after `?` (`from`, `to`, `base`, and `quotes`) tell
+  the endpoint which rates to return. The `&` separates parameters.
+- **Status code:** the service reports whether the request succeeded. `200 OK`
+  is a successful response; `raise_for_status()` raises an exception for an HTTP
+  error status.
+- **Response body:** the service returns JSON, a structured text format that
+  `r.json()` converts into Python lists and dictionaries.
+- **Documentation:** the API documentation describes available endpoints,
+  parameters, response fields, and possible errors.
+
+Tie this vocabulary to the code line by line in the next section. Avoid dwelling
+on HTTP internals; the key idea is that the program sends a request and then
+uses the returned value.
+
+### Informational API: exchange rates with Frankfurter (20 minutes)
+
+[Frankfurter API documentation](https://frankfurter.dev/). The public API
+requires no API key. Use a fixed date range so the example is repeatable.
+
+```{python}
+import requests
+import pandas as pd
+
+url = (
+    "https://api.frankfurter.dev/v2/rates?"
+    "from=2025-01-01&to=2025-01-31&base=EUR&quotes=USD"
+)
+
+r = requests.get(url)
+r.raise_for_status()
+data = r.json()
+data[:2]
+```
+
+Connect each line to the request–response diagram:
+
+1. `url` combines the endpoint with the query parameters. Here, `base=EUR` and
+   `quotes=USD` request USD-per-EUR reference rates for the given dates.
+2. `requests.get(url)` sends an HTTPS GET request. The function returns a
+   response object, stored in `r`.
+3. `r.raise_for_status()` checks for an HTTP error before processing the reply.
+4. `r.json()` decodes the JSON response body into Python data. `data[:2]` previews
+   the first two records.
+
+Convert the returned records into a DataFrame and plot the rate:
+
+```{python}
+rates = pd.DataFrame(data)
+rates.head()
+rates.plot(x="date", y="rate", rot=45)
+```
+
+The service provides daily reference rates, not live trading quotes. It does
+not provide a currency-conversion endpoint; Python can use the returned rate in
+its own calculation, for example `100 * rates["rate"]` for the USD value of
+100 EUR on each date.
+
+**Student exercise — adapt the same request:**
+
+- Change the quote currency from USD to GBP and rerun the request.
+- Keep the DataFrame and chart steps, then explain what one unit of the rate
+  represents.
+- Optional: change the date range or calculate the value of 100 EUR using the
+  returned rate.
+
+This exercise fits within the 20-minute informational-API segment. The first
+part is instructor-led; students then make one small change and interpret the
+result.
+
+{{< pagebreak >}}
+
+### AI as a service: integrating AI into a program (20 minutes)
+
+Return to the enterprise system illustration and use its connected services
+to revisit modularization. An information system can combine components that
+provide distinct capabilities instead of implementing everything in one
+program. These components may run on different machines within the
+organization or in the cloud, communicating through APIs. Just as we can
+retrieve exchange rates from an external service, we can access the
+capabilities of a large language model (LLM) from a Python program.
+
+Distinguish between:
+
+- Using an LLM through a user interface (e.g., ChatGPT).
+- Integrating an LLM into a software application through an API.
+
+#### Instructor demonstration: calling an LLM from Python
+
+Show how a few lines of Python can integrate an LLM into an application.
+Use the example of an enterprise system turning a customer conversation into
+an order draft for confirmation. The conversation includes revisions, so the
+program needs to identify the customer's final choices rather than simply copy
+every quantity mentioned.
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+
+conversation = """Customer: I'd like to order 20 office chairs and 5 desks.
+Sales: Should we deliver everything to Frankfurt?
+Customer: Yes, please. Actually, make that 25 chairs.
+Sales: Delivery next Friday would be possible.
+Customer: Perfect. But we only need 3 desks."""
+
+response = client.responses.create(
+    model="MODEL_NAME",
+    input="Extract the final order as JSON:\n" + conversation
+)
+
+print(response.output_text)
+```
+
+Before class, replace `MODEL_NAME` with an available model and configure
+the API key through the environment variable `OPENAI_API_KEY`.
+
+A possible response is:
+
+```json
+{
+  "items": [
+    {"product": "Office chair", "quantity": 25},
+    {"product": "Desk", "quantity": 3}
+  ],
+  "delivery_location": "Frankfurt",
+  "delivery_date": "next Friday"
+}
+```
+
+Walk through the example:
+
+- The Python program prepares the conversation and the extraction instruction.
+- The API request specifies the model and its input.
+- The remote service interprets the conversation and generates a response; it
+  is not retrieving an existing order record.
+- The Python program receives the response and displays it.
+- Conventional Python code could validate product names, quantities, and the
+  delivery location against known business rules before presenting the draft
+  for confirmation.
+
+Explain that the library handles the underlying HTTP communication.
+Conceptually, this uses the same request–response pattern that we have seen
+with Frankfurter, but the service generates a new interpretation rather than
+returning existing reference data.
+
+Keep this demonstration instructor-led. Students do not need to
+install additional libraries or obtain API credentials.
+
+::: {.callout-note title="Discussion: AI as part of an application"}
+
+- Why would resolving revisions in this conversation be difficult to
+  implement using only strings, loops, and conditional statements?
+- How does this API differ from the exchange rate API? Does it retrieve
+  existing data or generate new output?
+- What could go wrong when interpreting the conversation?
+- How could we validate the generated order using conventional Python code?
+- Should the system automatically place the order or require human
+  confirmation?
+
+:::
+
+For production, explain that a plain-text request for JSON does not by itself
+guarantee valid or correct data. A robust system would use structured outputs
+with a defined schema, resolve relative dates such as “next Friday” against an
+explicit reference date, validate products against the catalog, and require
+confirmation before placing the order.
+
+Use this example to transition to AI-assisted programming: programmers can
+integrate AI capabilities into enterprise applications, and AI can also
+support programmers themselves.
+
+### Closing perspective: APIs as building blocks (5 minutes)
+
+![](../images/overview_apis.png){width=80%}
+
+Return to the enterprise system illustration and connect both
+examples to the broader possibilities of system integration.
+
+Learning to program is not only about implementing capabilities
+yourself. It is also about accessing, combining, and coordinating
+capabilities that other systems make available through APIs.
+
+{{< needspace 20 >}}
+
+## AI-assisted programming — connect back to Session 1 (15 minutes)
+
+So far, we have considered how AI can become part of the software
+that we develop. But AI can also support the development of the
+software itself.
+
+Distinguish three roles of AI:
+
+| Role | Example |
+|---|---|
+| AI in the application | Turn a customer conversation into a draft order for confirmation. |
+| AI in development | Help implement the order-extraction program. |
+| AI in evaluation | Generate test cases and identify potential errors in the program. |
+
+### Discussion with students
+
+- Have you used AI to learn Python or solve programming problems?
+  What worked well? What did not?
+- If AI can generate Python code, why do we still need to learn Python?
+- When would you implement functionality using conventional Python
+  rather than integrating an LLM into the application?
+- How would you determine whether AI-generated code works correctly?
+- What happens when the code works for the provided example but
+  fails for different inputs?
+- Who is responsible for the correctness of AI-generated software?
+
+### Outlook: from chatbots to AI-assisted development environments
+
+Briefly illustrate the evolution from copying code between a chatbot
+and Spyder to collaborating with an AI coding assistant that can
+access project files, modify code, and run tests.
+
+If time permits, demonstrate this with OpenCode in a local project:
+
+1. Ask the assistant to locate and explain relevant code.
+2. Request a small, clearly specified change.
+3. Inspect the changes.
+4. Run the program and evaluate the results.
+
+{{< pagebreak >}}
+
+Emphasize that the ability to understand code, formulate requirements,
+and evaluate results becomes particularly important in this setting.
+
+::: {.callout-tip title="Advice on programming — with and without AI"}
+
+Potential points to cover, depending on student questions and
+remaining time:
+
+**Understand**
+
+- Locate and understand relevant code before modifying it.
+- Use AI to explain unfamiliar code, concepts, and error messages.
+- Understand the data, requirements, and existing implementation.
+
+**Develop and test incrementally**
+
+- Break complex problems into smaller, manageable steps.
+- Implement and test one change at a time.
+- Use version control (Git) to document, review, and revert changes.
+- Test normal cases, edge cases, and unexpected inputs.
+
+**Collaborate with AI**
+
+- Move beyond copying code between a chatbot and an editor.
+- Use project-aware coding assistants (e.g., OpenCode).
+- Provide relevant context, objectives, constraints, and roles.
+- Document project conventions and instructions (e.g., `AGENTS.md`).
+- Give the assistant appropriate tools and skills to work within
+  the project while retaining oversight.
+
+**Evaluate critically**
+
+- Check correctness, assumptions, and limitations, not just
+  whether the program executes.
+- Use appropriate test data and independently verify results.
+- Involve relevant stakeholders in defining requirements and
+  evaluating the software.
+- Connect these practices to the SAFE-AI manifesto:
+  modeling, requirements, development, and evaluation.
+
+**Long-term perspective**
+
+Specific AI tools will change rapidly. What remains important
+is a mental framework for understanding problems, specifying
+requirements, developing solutions, and evaluating their quality.
+
+This becomes increasingly important as software becomes more
+complex and its consequences more significant.
+
+:::
+
+<!--
+Argument for closing with the SAFE-TI manifesto: tools change quickly, we need the mental framework (elspecially for more complex and critical software)
+
+Philosophies: Agile/Exploratory/Vibe coding <-> software engineering/SAFE-AI with careful/responsible construction
+
+In all cases:
+- Need to provide context (current code base, goals, requirements, constraints)
+- Need to iterate: evaluate, understand, select/retain, repeat
+-->
+
+{{< pagebreak >}}
+
+## Summary and announcements (15 minutes)
+
+Reserve the final 15 minutes for student questions and exam preparation. Reiterate the Pandas exam scope and invite students to identify topics they want to review.
 
 **Exam**:
 
@@ -182,60 +605,3 @@ Take notes on improvements and common questions during the session and add them 
 :::
 
 See the Python solution coverage forms after **Groups** at the beginning of the printed teaching notes.
-
-
-# TODO: closing session comments
-
-
-
-Give advice on programming
-
-
-- Understand: locate relevant code, have it summarized and explained
-- Develop and test -> version in Git; incrementally (break it down into steps that can be challenged/improved/understood)
-- Collaborate: opencode (cli) instead of copy-paste ; general direction: give context and roles, skills to interact independently with the project, write AGENTS.md
-- Evaluate: Test data, assumptions -> SAFE-AI (manifesto) framework: Modeling, requirements, development, evaluation (with stakeholders)
-
-Argument for closing with the manifesto: tools change quickly, we need the mental framework (especially for more complex and critical software)
-
-
-https://chatgpt.com/c/6af6dc69-3d88-83eb-9134-c1be24a0bc2c
-
-
-Should we use LLMs/AI to support our scripts (service to users) or to develop it in the first place? or to test it?...
-API examples: using an LLM in the Python script:
-
-import os
-import requests
-
-response = requests.post(
-    "https://api.openai.com/v1/responses",
-    headers={
-        "Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"
-    },
-    json={
-        "model": "gpt-6-luna",
-        "input": "Explain what Python is in one sentence."
-    },
-)
-
-response.raise_for_status()
-
-for item in response.json()["output"]:
-    for content in item.get("content", []):
-        if content["type"] == "output_text":
-            print(content["text"])
-
-
-# OR simpler through a library:
-
-from openai import OpenAI
-
-client = OpenAI()  # Reads OPENAI_API_KEY automatically
-
-response = client.responses.create(
-    model="gpt-5.5",
-    input="Explain Python in one sentence."
-)
-
-print(response.output_text)

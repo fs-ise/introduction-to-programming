@@ -267,6 +267,7 @@ body,
 
 .reveal pre.sourceCode {
   font-size: 0.9em;   /* try 1.1–1.4 */
+  background-color: #f3f3f3;
 }
 
 .reveal pre.text {
@@ -382,4 +383,3 @@ body,
   border-radius: 0.6em;
   max-width: 820px;
 }
-

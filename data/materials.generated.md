@@ -23,6 +23,7 @@
 | [Stockprice](materials/data/Stockprice.csv) | CSV file |
 | [Stocks](materials/data/Stocks.csv) | CSV file |
 | [Student performance](materials/data/Student_performance.csv) | CSV file |
+| [Synthetic sales timeseries](materials/data/synthetic_sales_timeseries.csv) | CSV file |
 | [Temperatures](materials/data/temperatures.csv) | CSV file |
 
 ## Illustration
@@ -141,6 +142,7 @@
 |---|---|
 | [Analyze mercedes benz stock json](generated/materials/session_11/analyze_mercedes_benz_stock_json.html) | PY file |
 | [Analyze mercedes stock](generated/materials/session_11/analyze_mercedes_stock.html) | PY file |
+| [Analyze synthetic sales](generated/materials/session_11/analyze_synthetic_sales.html) | PY file |
 | [Compare cryptocurrency returns](generated/materials/session_11/compare_cryptocurrency_returns.html) | PY file |
 | [Explore rest apis](generated/materials/session_11/explore_rest_apis.html) | PY file |
 | [Update stock prices](generated/materials/session_11/update_stock_prices.html) | PY file |

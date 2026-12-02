@@ -1,3 +1,5 @@
+\usepackage{xcolor}
+\usepackage{framed}
 \usepackage{fvextra}
 \usepackage{fancyhdr}
 \usepackage{etoolbox}
@@ -21,4 +23,10 @@
   \renewcommand{\headrulewidth}{0.4pt}
 }
 \makeatother
+\AtBeginDocument{%
+  \colorlet{shadecolor}{black!5}%
+  \ifcsname Shaded\endcsname
+    \renewenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}%
+  \fi
+}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,breakanywhere}

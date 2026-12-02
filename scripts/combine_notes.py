@@ -295,6 +295,7 @@ shortcodes:
   - {QRCODE_SHORTCODE.as_posix()}
 format:
   pdf:
+    syntax-highlighting: github
     mermaid-format: png
     fig-align: center
     toc: true
@@ -312,6 +313,7 @@ format:
       \\usepackage{{graphicx}}
       \\usepackage{{needspace}}
       \\usepackage{{fvextra}}
+      \\usepackage{{framed}}
       \\usepackage{{xcolor}}
       \\usepackage{{amssymb}}
       \\usepackage{{array}}
@@ -346,6 +348,10 @@ format:
       % been processed.  Delay the customization so that it replaces Pandoc's
       % definition, and configure its plain verbatim environment separately.
       \\AtBeginDocument{{%
+        \\colorlet{{shadecolor}}{{black!5}}%
+        \\ifcsname Shaded\\endcsname
+          \\renewenvironment{{Shaded}}{{\\begin{{snugshade}}}}{{\\end{{snugshade}}}}%
+        \\fi
         \\DefineVerbatimEnvironment{{Highlighting}}{{Verbatim}}{{%
           commandchars=\\\\\\{{\\}},%
           breaklines=true,%
