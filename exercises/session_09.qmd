@@ -10,7 +10,7 @@ execute:
 jupyter: python3
 ---
 
-## In-class examples: repeating instructions
+## In-class examples
 
 A `for` loop processes each item in a sequence or repeats a known number of
 times. A `while` loop repeats as long as its condition is true. Trace each
@@ -25,7 +25,7 @@ for flight in flights:
     print("Flight:", flight)
 ```
 
-Strings are sequences too. A `for` loop can process one character at a time:
+Strings are iterable sequences too. A `for` loop can process one character at a time:
 
 ```{python}
 for character in "FRA":
@@ -41,26 +41,28 @@ for number in range(3):
     print(number)
 ```
 
-This prints `0`, `1`, and `2`. The stop value is excluded, so the loop body runs
-three times. You can also give a start and stop value, or add a step value:
+{{< pagebreak >}}
+
+The stop value is excluded, so the loop body runs three times.
+You can also give a start and stop value:
 
 ```{python}
 for number in range(1, 4):
     print(number)
 ```
-The first loop prints `1`, `2`, and `3`.
+
+In addition, you can pass a step value:
 
 ```{python}
 for number in range(2, 10, 2):
     print(number)
 ```
 
-The second prints `2`, `4`, `6`, and
-`8`: the step is 2, and the stop value `10` is still excluded.
+Note that the stop value `10` is still excluded.
 
 ### Accumulate values and apply a rule
 
-An accumulator keeps a running result as a loop processes items. Here, calculate
+An accumulator keeps a running result as a loop processes items. Here, we calculate
 the average delay for flights whose delay is at least 10 minutes:
 
 ```{python}
@@ -83,8 +85,11 @@ divide the total by the count to get the average (`17.5` minutes here).
 
 ### Repeat while a condition is true
 
-The loop body must update the value used in the condition so the loop can end.
-Here, entering an empty string ends the loop:
+<!-- TODO: replace with the ticket-validation example covered in the lecture -->
+
+A `while` loop repeats as long as its condition evaluates to `True`. Typically,
+the loop body updates a variable used in the condition so that the loop can
+eventually terminate. Here, entering an empty string ends the loop:
 
 ```python
 answer = input("Enter a word (or press Enter to finish): ")
@@ -96,7 +101,7 @@ while answer != "":
 
 {{< needspace 10 >}}
 
-## For loops
+## Exercises on `for` loops
 
 ### 1. Repeat a message
 
@@ -114,6 +119,8 @@ loop to calculate and print their average.
 ```python
 {{< include ../materials/session_09/calculate_average.py >}}
 ```
+
+**Note**: We use `sum_overall` instead of using a variable name `sum`, which would replace the existing built-in function.
 
 {{< needspace 10 >}}
 
@@ -134,12 +141,10 @@ divisible by 3 or 5.
 {{< include ../materials/session_09/sum_multiples.py >}}
 ```
 
-### 5. Generate a Fibonacci sequence (optional challenge)
+### 5. Generate a Fibonacci sequence (take-home)
 
 Ask how many additional Fibonacci numbers to generate, starting with the list
 `[0, 1]`. Each new number is the sum of the two preceding numbers.
-
-**Homework**
 
 ```python
 {{< include ../materials/session_09/generate_fibonacci_sequence.py >}}
@@ -147,21 +152,21 @@ Ask how many additional Fibonacci numbers to generate, starting with the list
 
 {{< needspace 10 >}}
 
-### 6. Count random numbers (optional take-home)
+### 6. Count random numbers (take-home)
 
 Generate a user-specified number of random integers from 1 to 10. Count how
 often each number occurs and display the counts.
+Since list indices start at zero, the frequency of number `x` is stored at
+index `x - 1`.
 
 ```python
 {{< include ../materials/session_09/count_random_numbers.py >}}
 ```
 
-### 7. Print a character triangle (advanced challenge)
+### 7. Print a character triangle (take-home)
 
 Ask for a word and print its characters as a triangle, repeating each character
 according to its position. This challenge uses a loop inside another loop.
-
-**Homework**
 
 ```python
 {{< include ../materials/session_09/print_character_triangle.py >}}
@@ -169,7 +174,7 @@ according to its position. This challenge uses a loop inside another loop.
 
 {{< needspace 10 >}}
 
-## While loops
+## Exercises on `while` loops
 
 ### 1. Build a shopping list (take-home)
 
@@ -179,6 +184,8 @@ the input. Then print the items in the list.
 ```python
 {{< include ../materials/session_09/build_shopping_list.py >}}
 ```
+
+{{< needspace 10 >}}
 
 ### 2. Guess a number
 
@@ -209,36 +216,15 @@ ask whether the player wants another round. A loss ends the game.
 {{< include ../materials/session_09/play_repeating_dice_game.py >}}
 ```
 
-### 5. Simulate loan repayments (advanced take-home)
+### 5. Simulate loan repayments (take-home)
 
 Ask for the loan amount, repayment, and annual interest rate. Print a monthly
 repayment history until the amount is paid, including the month, repayment,
-interest estimate, and remaining amount. In this model, interest is displayed
-but is not added to the remaining balance.
+interest estimate, and remaining amount. Assume a positive loan amount and a
+strictly positive monthly principal repayment. Interest is calculated on the
+outstanding balance at the beginning of each month and displayed separately. It
+does not increase the outstanding balance.
 
 ```python
 {{< include ../materials/session_09/simulate_loan_repayments.py >}}
-```
-
-{{< needspace 15 >}}
-
-## Choose and debug a loop
-
-For each task, decide whether a `for` loop or a `while` loop is the more natural
-choice. Explain what determines when the loop ends.
-
-- Print every flight in a list.
-- Ask for guesses until the user finds a randomly chosen number.
-- Print the numbers from 1 to 20.
-- Ask for list items until the user enters an empty string.
-
-The following loop does not finish when the user enters `"no"`. Identify why,
-then change the code so the user can end the repetition:
-
-```python
-answer = "yes"
-
-while answer == "yes":
-    print("The loop is running")
-    input("Continue? (yes/no): ")
 ```

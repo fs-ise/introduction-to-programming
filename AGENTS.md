@@ -40,6 +40,14 @@ tests in `tests/`.
   the instructor requests it or correctness requires it.
 - Prefer brief comments and clear variable names to explain examples.
 
+## Exercise-sheet formatting
+
+- Mark take-home tasks by appending `(take-home)` to the task heading, for
+  example `### 1. Task title (take-home)`. Preserve the existing heading level
+  and numbering for nested tasks.
+- Do not use standalone `**Homework**` labels or separate homework labels below
+  task descriptions; the heading should identify each take-home task.
+
 ## Formatting, tests, and builds
 
 - The pre-commit configuration runs Ruff's Python formatter and checks LF line

@@ -12,7 +12,6 @@ def count_digitsb(number):
         count = count + 1
     return count
 
-
 number = int(input("Please enter a number: "))
 print("The number of Digits is", count_digitsa(number))
 print("The number of Digits is", count_digitsb(number))

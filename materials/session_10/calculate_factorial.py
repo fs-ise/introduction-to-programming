@@ -4,6 +4,5 @@ def factorial(n):
         fac = fac * i
     return fac
 
-
 n = int(input("Enter a number: "))
 print("Factorial =", factorial(n))

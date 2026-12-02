@@ -50,11 +50,8 @@ flowchart
 ## Python with Pandas — automate DataFrame operations
 
 ::: {.callout-note title="Opening announcement"}
-
-Tell students: “We will cover the Pandas time-series material toward the end of
-the session. We will start with repetition and additional exercises close to
-the exam level.”
-
+We will cover the Pandas time-series material toward the end of the session.
+We will start with repetition and additional exercises close to the exam level.
 :::
 
 ### Start with exam-level repetition

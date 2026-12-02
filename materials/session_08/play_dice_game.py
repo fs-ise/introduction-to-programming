@@ -10,4 +10,4 @@ if dice1 == dice2:
     payout = stake * dice1
     print("You get", payout, "Euro!")
 else:
-    print("Unfortunately they lost!!! The throw brought", dice1, "and", dice2)
+    print("Unfortunately you lost!!! The throw brought", dice1, "and", dice2)

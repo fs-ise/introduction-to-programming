@@ -358,13 +358,11 @@ Ask for two pairs of coordinates and calculate the approximate distance between 
 ```
 :::
 
-#### Calculate travel time
+#### Calculate travel time (take-home)
 
 Use speed and distance to calculate the time needed for a trip.
 
 ::: {.sol}
-**Homework**
-
 ```python
 {{< include ../materials/session_07/calculate_travel_time.py >}}
 ```
@@ -372,13 +370,11 @@ Use speed and distance to calculate the time needed for a trip.
 
 {{< needspace 10 >}}
 
-#### Calculate fuel consumption
+#### Calculate fuel consumption (take-home)
 
 Calculate fuel consumption in liters per 100 kilometers from distance driven and fuel added.
 
 ::: {.sol}
-**Homework**
-
 ```python
 {{< include ../materials/session_07/calculate_fuel_consumption.py >}}
 ```
@@ -386,13 +382,11 @@ Calculate fuel consumption in liters per 100 kilometers from distance driven and
 
 {{< needspace 10 >}}
 
-#### Calculate the annual loan payment
+#### Calculate the annual loan payment (take-home)
 
 Convert the entered percentage rate to a decimal and calculate the annual payment for an annuity loan.
 
 ::: {.sol}
-**Homework**
-
 ```python
 {{< include ../materials/session_07/calculate_loan_payment.py >}}
 ```

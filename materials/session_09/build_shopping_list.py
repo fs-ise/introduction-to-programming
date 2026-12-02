@@ -1,3 +1,4 @@
+# Implementation alternative 1
 sl = []
 item = input("Insert list item: ")
 while item != "":
@@ -6,6 +7,7 @@ while item != "":
 for i in sl:
     print(i)
 
+# Implementation alternative 2
 sl = []
 item = "x"
 while item != "":
@@ -15,6 +17,7 @@ while item != "":
 for i in sl:
     print(i)
 
+# Implementation alternative 3
 sl = []
 item = "x"
 while item != "":
