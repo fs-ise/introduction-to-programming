@@ -24,8 +24,7 @@ regions and five products. Its first five rows are:
 Complete the tasks in the single Python file below. Its task statements are
 written as Python comments. Save your work in this file.
 
-Download the [Python exercise file](../materials/session_11/analyze_synthetic_sales.py)
-and the [synthetic sales time-series data](../materials/data/synthetic_sales_timeseries.csv).
+Download the [`sales_timeseries.csv`](https://raw.githubusercontent.com/fs-ise/introduction-to-programming/refs/heads/main/materials/data/synthetic_sales_timeseries.csv) CSV file and save it in your working directory.
 
 ```python
 {{< include ../materials/session_11/analyze_synthetic_sales.py >}}
@@ -132,11 +131,11 @@ n = 10
 
 for row in range(n - 1, len(time_series)):
     # Note: MA10 is column index 2.
-    time_series.iloc[row, 2] = time_series["turnover"].iloc[row - n + 1 : row + 1].mean()
+    time_series.iloc[row, 2] = time_series.iloc[row - n + 1 : row + 1, 1].mean()
 
 first_average = time_series.iloc[n - 1, 2]
 
-first_ten_mean = time_series["turnover"].iloc[0:10].mean()
+first_ten_mean = time_series.iloc[0:10, 1].mean()
 
 print("First moving average:", first_average)
 print("Mean of the first ten observations:", first_ten_mean)
@@ -159,8 +158,8 @@ def calculate_moving_average(data_frame, window_size):
 
     for row in range(window_size - 1, len(data_frame)):
         # Note: MA10 is column index 2.
-        data_frame.iloc[row, 2] = data_frame["turnover"].iloc[
-            row - window_size + 1 : row + 1
+        data_frame.iloc[row, 2] = data_frame.iloc[
+            row - window_size + 1 : row + 1, 1
         ].mean()
 
     return data_frame["MA10"]
@@ -183,7 +182,7 @@ time_series["above_MA10"] = False
 
 # Row 9 is the first with a moving average.
 for row in range(9, len(time_series)):
-    if time_series["turnover"].iloc[row] > time_series["MA10"].iloc[row]:
+    if time_series.iloc[row, 1] > time_series.iloc[row, 2]:
         # Note: above_MA10 is column index 3.
         time_series.iloc[row, 3] = True
 
@@ -192,8 +191,8 @@ time_series["two_above_MA10"] = False
 # Row 10 is the first with a preceding row that also has a moving average.
 for row in range(10, len(time_series)):
     if (
-        time_series["above_MA10"].iloc[row]
-        and time_series["above_MA10"].iloc[row - 1]
+        time_series.iloc[row, 3]
+        and time_series.iloc[row - 1, 3]
     ):
         # Note: two_above_MA10 is the last column.
         time_series.iloc[row, -1] = True

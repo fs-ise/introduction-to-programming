@@ -1,94 +1,547 @@
 ---
-title: Example session
-subtitle: Introduction
-session_id: session-01
-event_id: null
-format: revealjs
+title: "Python"
+author: ""
+format:
+  revealjs:
+    slide-number: true
 ---
 
-# Welcome
+# Application Programming Interfaces (APIs) {data-stack-name="APIs"}
 
-This example deck demonstrates reusable slide conventions for a teaching repository.
+## Real-world programs combine services
 
-Use one slide deck per session.
+![](../images/overview_apis.png){width=60% fig-align=center}
 
-## {data-menu-title="Learning objectives" data-state="hide-menubar"}
+<!--
+## What can an API provide?
 
-<br><br><br><br><br>
+- **Retrieve information:** check inventory or retrieve an exchange rate.
+- **Use a computational capability:** ask an AI service to compare alternatives or classify information.
+- **Initiate an action:** place an order, arrange a payment, track a shipment, or send a confirmation.
 
-::: {.learning-objectives}
-- explain the repository structure;
-- distinguish metadata, generated data, and teaching content;
-- identify which files to change when creating a new course.
-:::
+One business process can combine all three. Access may require authentication and permissions, and some services charge for usage.
+-->
 
-# Format examples {data-stack-name="Format examples"}
+## How an API request works
 
-## Teaching goals {data-state="hide-menubar"}
+```{mermaid}
+sequenceDiagram
+  participant P as Python program
+  participant F as Frankfurter service
+  P->>F: HTTPS GET request with endpoint and parameters
+  F->>F: Look up requested exchange rates
+  F-->>P: HTTP status and JSON response
+  P->>P: Decode JSON and use returned data
+```
 
-The teaching goal is to make repository conventions visible before students or instructors start adding course-specific material.
+- The **endpoint** identifies the requested resource; **parameters** specify what data to return.
+- The **status code** reports whether the request succeeded.
+- The **response body** contains data; `r.json()` converts JSON into Python values.
 
-::: {.highlight_must_learn}
-**Must learn.**
-Course repositories stay maintainable when repeated structural information lives in one metadata source.
-:::
+## Frankfurter — retrieve exchange rates
 
-## Core concept  {data-state="hide-menubar"}
+The public Frankfurter API requires no API key. Its rates are daily reference rates, not live trading prices.
 
-::: {.highlight_must_learn}
-**Essential concept.**
-A teaching repository separates reusable infrastructure, configurable metadata, generated data, and course-specific content.
-:::
+```python
+import requests
 
-## Working with columns  {data-state="hide-menubar"}
+url = "https://api.frankfurter.dev/v2/rates?from=2025-01-01&to=2025-01-31&base=EUR&quotes=USD"
 
-:::: {.columns}
-::: {.column width="50%"}
-**Instructor focus**
+r = requests.get(url)
+r.raise_for_status()
+data = r.json()
+data[:2]
+```
 
-- State the learning goal.
-- Connect to prior knowledge.
-:::
+`requests.get(url)` sends the request; `raise_for_status()` checks for an HTTP error; `r.json()` decodes the response.
 
-::: {.column width="50%"}
-**Student focus**
+:::: {.fragment}
+::: {.callout-tip title="Task: adapt the request"}
 
-- Identify assumptions.
-- Ask clarification questions.
+- Change the quote currency from USD to GBP and rerun the request.
+- Convert the returned data to a DataFrame and plot the rate.
+
 :::
 ::::
 
-# Discussion prompt
+## OpenAI API — Using AI services in an application
 
-::: {.discussion}
-**Discuss.**
-Which information belongs in `course.yml`, and which information belongs in a session file?
+::: {style="font-size: 0.8em;"}
+```python
+from openai import OpenAI
+
+client = OpenAI()
+
+conversation = """Customer: I'd like to order 20 office chairs and 5 desks.
+Sales: Should we deliver everything to Frankfurt?
+Customer: Yes, please. Actually, make that 25 chairs.
+Sales: Delivery next Friday would be possible.
+Customer: Perfect. But we only need 3 desks."""
+
+response = client.responses.create(
+    model="gpt-6-luna",
+    input="Extract the final order as JSON:\n" + conversation
+)
+
+print(response.output_text)
+```
 :::
 
-# In-class exercise
+<!--
+The service interprets the revisions and generates a new response. It does not retrieve an existing order. Frankfurter retrieves reference data; the AI service generates a new interpretation. Keep this instructor-led; students do not need API credentials.
+-->
 
-::: {.exercise}
-**Exercise.**
-Open `course.yml` and identify the fields that must change for a new course.
+The `openai` Python library wraps the `requests` inside convenient functions. 
+
+::: {.callout-note .fragment title="API key setup"}
+Before running the example, set the `OPENAI_API_KEY` environment variable in your terminal:
+
+```bash
+export OPENAI_API_KEY="your-api-key"
+```
 :::
 
-# Optional learning note
+# Outlook: programming with and without AI {data-stack-name="AI for Programming"}
 
-::: {.optional}
-**Optional.**
-Quarto projects support shared metadata, which keeps repeated document options in one place [@QuartoProjects].
+## Discussion — AI and learning to program
+
+- Have you used AI to learn Python or solve programming problems? What worked well?
+- When would conventional Python be preferable to an LLM service?
+- How would you check AI-generated code, including cases beyond the example input?
+- Have you used AI outside of the Web interface?
+
+<!--
+
+## Outlook — from chatbots to coding assistants
+
+AI-assisted development tools can work with a project’s files, make changes, and run tests. The important skills remain understanding requirements and evaluating the result.
+
+1. Ask the assistant to locate and explain relevant code.
+2. Request a small, clearly specified change.
+3. Inspect the changes.
+4. Run the program and evaluate the results.
+
+Break work into small steps, test normal and unexpected inputs, and check assumptions—not just whether the code runs.
+
+## Three roles for AI
+
+| Role | Example |
+|---|---|
+| AI in the application | Turn a customer conversation into a draft order for confirmation. |
+| AI in development | Help implement the order-extraction program. |
+| AI in evaluation | Generate test cases and identify potential errors. |
+
+-->
+
+# Python syntax – Rapid questions {data-stack-name="Syntax problem sets"}
+
+> Could we briefly review some key syntax patterns?<br>
+> I often know which function to use but struggle to write it correctly,<br>
+> and others may face similar difficulties.
+
+## How to play
+
+For each example, be ready to **predict the result**, **explain the syntax**, or **identify and correct an error**. Try to explain the reusable pattern, not just remember one statement.
+
+## Case 1
+
+```python
+sales.groupby("region")("turnover").sum()
+```
+
+- Check and correct the syntax
+- What steps would be executed by the statement?
+
+::: {.fragment}
+**Solution**
+
+```python
+sales.groupby("region")["turnover"].sum()
+```
+
+Round brackets call `groupby()` and provide the grouping column. Square brackets select the `turnover` column. 
+
+![](../images/groupby_illustration.png){width=40%}
+
 :::
 
-# Summary
+## Case 2
 
-::: {.highlight_must_learn}
-**Take away.**
-Use `course.yml` for course metadata, one source file per session artifact, generated YAML for schedule data, and Quarto for publication.
+```python
+list(range(5))
+list(range(1, 5))
+list(range(1, 5, 2))
+```
+
+- Which numbers does each expression generate?
+- What do the start, stop, and step values mean?
+- Is the stop value included?
+- How would you generate 10, 20, 30, 40, 50?
+
+::: {.fragment}
+**Solution**
+
+- `range(5)` generates `0, 1, 2, 3, 4`.
+- `range(1, 5)` generates `1, 2, 3, 4`.
+- `range(1, 5, 2)` generates `1, 3`.
+- The stop value is excluded. Use `range(10, 51, 10)` to generate `10, 20, 30, 40, 50`.
 :::
 
-Before the next session, replace the example content with course-specific material and keep reusable infrastructure generic.
+## Case 3
 
-# References
+Consider each `print()` statement separately:
 
-::: {#refs}
+```python
+turnover = 1500
+
+print("Turnover:", turnover)
+print("Turnover: " + turnover)
+print("Turnover: " + str(turnover))
+```
+
+- Which statements work?
+- Which working statements produce the same output?
+- What is the difference between `,` and `+` here?
+
+::: {.fragment}
+**Solution**
+
+- The first and third statements work; both display `Turnover: 1500`.
+- A comma passes separate values to `print()`, which inserts a space between them.
+- `+` combines strings. The second statement raises a `TypeError` because `turnover` is a number; convert it with `str()` first.
 :::
+
+## Case 4
+
+Assume `sales` has the default integer index starting at zero:
+
+```python
+sales.iloc[1:4]
+sales.loc[1:4]
+```
+
+- Which rows are selected by each expression?
+- Is the upper limit included?
+- What is the difference between `iloc` and `loc`?
+
+::: {.fragment}
+**Solution**
+
+- `iloc[1:4]` selects positions 1, 2, and 3. Its stop position is excluded.
+- `loc[1:4]` selects labels 1, 2, 3, and 4. Its stop label is included.
+- `iloc` selects by position; `loc` selects by label.
+:::
+
+## Case 5
+
+Consider each statement separately:
+
+```python
+sales.plot(x="date", y="turnover")
+sales.plot(x="date", y="turnover", kind="line")
+sales.plot(x="date", y="turnover", kind="bar")
+sales.plot(x="date", y="turnover", kind=bar)
+```
+
+- Which statements work?
+- Do any of these statements produce the same plot?
+
+::: {.fragment}
+**Solution**
+
+- The first three statements work. The fourth raises a `NameError` if `bar` has not been defined.
+- The first two make a line plot: line is the default `kind`.
+- `kind` is optional. `"bar"` is a string naming the plot type; without quotes, Python looks for a variable named `bar`.
+:::
+
+## Case 6
+
+Assume the DataFrame has columns named `region` and `turnover`. Consider each statement separately:
+
+```python
+sales.sort_values(by="region")
+sales.sort_values(by="region", ascending="turnover")
+sales.sort_values(by="region, turnover")
+sales.sort_values(by=["region", "turnover"])
+```
+
+- Which statements work as intended?
+- Why is a list needed to sort by multiple columns?
+- What is the difference between the parameter statements?
+
+::: {.fragment}
+**Solution**
+
+- The first sorts by `region`; the fourth sorts by `region`, then by `turnover`.
+- The second passes a column name to `ascending`, which expects a Boolean, and raises a `ValueError`.
+- The third passes one string, so pandas looks for a single column named `region, turnover` and raises a `KeyError` if that column does not exist.
+- A comma inside a string is just text. A list contains two separate column names.
+:::
+
+## Case 7
+
+```python
+turnover = 1500
+
+if turnover > 1000:
+    break
+```
+
+- Is this valid Python code?
+
+::: {.fragment}
+**Solution**
+
+- This raises a `SyntaxError`: `break` can only be used inside a `for` or `while` loop.
+- An `if` statement chooses whether to run a block; it does not create a loop.
+- Inside a loop, `break` terminates the innermost enclosing loop.
+:::
+
+## Case 8
+
+```python
+x = 5
+
+if x = 5:
+    print("Five")
+```
+
+- Is this valid Python code?
+- How would you correct the condition?
+
+::: {.fragment}
+**Solution**
+
+This raises a `SyntaxError`. A single `=` assigns a value; `==` compares values. Write:
+
+```python
+if x == 5:
+    print("Five")
+```
+:::
+
+## Case 9
+
+```python
+turnover = [1500, 2000, 1800, 2500]
+total = sum(Turnover)
+print(total)
+```
+
+- What is the intended result?
+- Does the program work as written?
+- How would you correct it?
+
+::: {.fragment}
+**Solution**
+
+Python distinguishes uppercase and lowercase letters. `Turnover` is undefined, so the code raises a `NameError`. Use `total = sum(turnover)`; the result is `7800`.
+:::
+
+## Case 10
+
+```python
+result = calculate_total(100, 20)
+
+def calculate_total(price, quantity):
+    return price * quantity
+
+print(result)
+```
+
+- Is this valid Python code?
+- How would you correct the program?
+
+::: {.fragment}
+**Solution**
+
+The call happens before the function has been defined, so this raises a `NameError` in a fresh program. Define the function first, then call it:
+
+```python
+def calculate_total(price, quantity):
+    return price * quantity
+
+result = calculate_total(100, 20)
+print(result)
+```
+
+The program displays `2000`.
+:::
+
+## Case 11
+
+```python
+def get_price():
+    return 100
+
+price_with_vat = get_price * 1.19
+print(price_with_vat)
+```
+
+- Does this program work as written?
+- What does `get_price` refer to?
+- How would you calculate the returned price with 19% VAT?
+
+::: {.fragment}
+**Solution**
+
+`get_price` refers to the function itself. Because it is missing round brackets, the function is not called, and multiplying it by `1.19` raises a `TypeError`. Call it to retrieve the price, then add 19% VAT:
+
+```python
+price_with_vat = get_price() * 1.19
+print(price_with_vat)
+```
+
+This displays `119.0`.
+:::
+
+## Case 12
+
+```python
+for x in range(5):
+    if x == 2:
+        continue
+        print("Skipping")
+    print(x)
+```
+
+- What is printed?
+
+::: {.fragment}
+**Solution**
+
+The numbers `0`, `1`, `3`, and `4` are printed. When `x` is `2`, `continue` moves directly to the next iteration, so `"Skipping"` is never printed. The unreachable statement is valid syntax, not a syntax error.
+:::
+
+## Case 13
+
+```python
+def calculate_total(price, quantity):
+    print(price * quantity)
+
+total = calculate_total(10, 5)
+print(total)
+```
+
+- What is printed?
+
+::: {.fragment}
+**Solution**
+
+The function prints `50`, then `print(total)` displays `None`. The function prints the product but does not return it, so `total` receives Python's default return value, `None`. Replacing the function's `print()` with `return` would make `total` equal `50`.
+:::
+
+## Case 14
+
+Assess each statement independently:
+
+```python
+products = ["Laptop", "Tablet", "Phone"]
+
+print(products[0])
+print(products[3])
+print(products[-1])
+print(products(1))
+```
+
+- Which statements work?
+- How does Python count list positions?
+- What does a negative index mean?
+- Why are round brackets inappropriate for the last statement?
+
+::: {.fragment}
+**Solution**
+
+- `products[0]` displays `Laptop`.
+- `products[3]` raises an `IndexError`: the last position is 2.
+- `products[-1]` displays `Phone`, the last item.
+- `products(1)` raises a `TypeError`: square brackets select an item; round brackets call a function.
+:::
+
+## Case 15
+
+**Do not run this loop as written. First find the problem.**
+
+```python
+x = 0
+while x < 5:
+    print(x)
+```
+
+- Does this loop terminate?
+- What statement is missing?
+- Why would a `for` loop over a range not need this update?
+
+::: {.fragment}
+**Solution**
+
+The loop does not terminate because `x` stays at `0`. Add an update inside the loop:
+
+```python
+x = 0
+while x < 5:
+    print(x)
+    x = x + 1
+```
+
+A `for` loop moves to the next value in its sequence automatically.
+:::
+
+## Case 16
+
+```python
+sales.sort_values(by="turnover")
+print(sales)
+```
+
+- Is `sales` now sorted?
+- What happens to the result of `sort_values()`?
+- How would you retain the sorted DataFrame?
+
+::: {.fragment}
+**Solution**
+
+By default, `sort_values()` returns a new sorted DataFrame; it does not change `sales` in place. The first statement discards that returned DataFrame. Assign it to keep the result:
+
+```python
+sales = sales.sort_values(by="turnover")
+```
+:::
+
+## Diagnose the kind of mistake
+
+- **Syntax error:** Python cannot interpret the code, for example `if x = 5:` or `break` outside a loop.
+- **Runtime error:** the code is understood, but execution fails, for example an undefined name or an out-of-range list index.
+- **Logic error:** the code runs but does not behave as intended, for example a condition that is always true or a loop that never updates its counter.
+- **Correct code:** the program behaves as intended for the task.
+
+**Exam reminder**
+
+- Use standard Python functions and syntax covered in class.
+- For Pandas questions in the interactive console, a bare expression displays its result; an assignment does not.
+- Check whether code both runs and produces the result the task asks for.
+
+# Open questions and feedback  {data-stack-name="Conclusion"}
+
+## Open questions
+
+What would you still like to clarify before the exam?
+
+- Is there a syntax pattern you would like to review once more?
+- Do you have a question about APIs, programming, or using AI to support your work?
+
+## Please provide feedback
+
+Please take 1–2 minutes to reflect on the course.
+
+::: {style="display: flex; justify-content: center;"}
+{{< qrcode https://forms.gle/5DMtes2VEk3ESk358 width=350 height=350 >}}
+:::
+
+::: {style="text-align: center;"}
+[Complete the short feedback survey](https://forms.gle/5DMtes2VEk3ESk358)
+:::
+
+## All the best for your exams and the holidays!
+
+If you are interested in theses or would like to discuss programming and analytics topics, I’d be happy to reconnect.

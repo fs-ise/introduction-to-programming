@@ -227,8 +227,6 @@ is not simply a Python dictionary.
 Break — 10 minutes
 :::
 
-{{< pagebreak >}}
-
 ## Slide 118 — Defining functions
 
 ![](../images/functions_summary_explanations.png)
@@ -252,6 +250,8 @@ are usually placed before the code that calls them—or imported from another
 file—so the function is defined when Python reaches the call.
 
 :::
+
+{{< needspace 15 >}}
 
 ### First function: print information
 

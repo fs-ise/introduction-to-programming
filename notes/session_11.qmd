@@ -10,9 +10,11 @@ jupyter: python3
 
 Notes:
 
-- TODO: prep scenario for AI demonstration, test API 
+- TODO: prep scenario for AI demonstration, test API (set environment variable `OPENAI_API_KEY`)
 - Upload: `sales data synthetic` and `session 11 assignment`.
 - Prepare API key for the LLM illustration
+- Prepare slide deck [session_exam_prep](../slides/session_exam_prep.html).
+- **Prepare carefully**: Loop logic (explanation of positions) of moving average tasks 
 - Keep the LLM API illustration instructor-led (no student coding); students do not need API credentials.
 - Frankfurter's public API requires no API key. Its rates are daily reference rates, not live trading prices.
 
@@ -60,25 +62,20 @@ We will start with repetition and additional exercises close to the exam level.
 
 import os
 
-os.chdir("../materials/session_11")
+os.chdir("../materials/data")
 ```
 
 Use the [Session 11 exercise](../exercises/session_11.qmd) and its
 [Python file](../materials/session_11/analyze_synthetic_sales.py) with the
 synthetic sales dataset. Start with tasks 1–5 as review of reading and
-inspecting data, selecting rows and columns, grouping, and pivot tables. The
-dataset contains 5,000 observations across four regions and five products.
-In Spyder, use `materials/session_11` as the working directory, as directed on
-the exercise sheet.
+inspecting data, selecting rows and columns, grouping, and pivot tables.
 
 ### 1. Load and preview the data
 
 ```{python}
 import pandas as pd
 
-sales = pd.read_csv(
-    "../data/synthetic_sales_timeseries.csv",
-)
+sales = pd.read_csv("synthetic_sales_timeseries.csv")
 sales["date"] = pd.to_datetime(sales["date"])
 sales.head()
 ```
@@ -127,6 +124,8 @@ Calculate total turnover for each region:
 sales.groupby("region")["turnover"].sum()
 ```
 
+{{< needspace 15 >}}
+
 ### 5. Create a pivot table
 
 Compare the regional totals with a pivot table of turnover by region and
@@ -170,27 +169,27 @@ Initialize `MA10_loop` with empty values. Starting at row 9, calculate the mean
 of the current row and the preceding nine turnover values, and store it in the
 row at the end of that ten-observation window:
 
+::: {.callout-tip title="Notes"}
+- The `row` is the position index. In the `iloc` selection of the consideration window, adjust lower bound to start at `0` and increase upper bound by one (as upper bound exclusive).
+- `MA10_loop` is column index 2.
+:::
+
 ```{python}
 n = 10
 time_series["MA10_loop"] = None
 
 for row in range(n - 1, len(time_series)):
-    # Note: MA10_loop is column index 2.
-    time_series.iloc[row, 2] = time_series["turnover"].iloc[
-        row - n + 1 : row + 1
+    time_series.iloc[row, 2] = time_series.iloc[
+        row - n + 1 : row + 1, 1
     ].mean()
 
 first_average = time_series.iloc[n - 1, 2]
-first_ten_mean = time_series["turnover"].iloc[0:10].mean()
+first_ten_mean = time_series.iloc[0:10, 1].mean()
+```
 
+```{python}
 first_average
-```
-
-```{python}
 first_ten_mean
-```
-
-```{python}
 first_average == first_ten_mean
 ```
 
@@ -210,8 +209,8 @@ def calculate_moving_average(data_frame, window_size):
 
     for row in range(window_size - 1, len(data_frame)):
         # Note: MA10_loop is column index 2.
-        data_frame.iloc[row, 2] = data_frame["turnover"].iloc[
-            row - window_size + 1 : row + 1
+        data_frame.iloc[row, 2] = data_frame.iloc[
+            row - window_size + 1 : row + 1, 1
         ].mean()
 
     return data_frame["MA10_loop"]
@@ -235,20 +234,14 @@ False in `above_MA10`. Row 10 is the first row that can be marked in
 time_series["above_MA10"] = False
 
 for row in range(9, len(time_series)):
-    if (
-        time_series["turnover"].iloc[row]
-        > time_series["MA10_function"].iloc[row]
-    ):
+    if ( time_series.iloc[row, 1] >  time_series.iloc[row, 3] ):
         # Note: above_MA10 is column index 4.
         time_series.iloc[row, 4] = True
 
 time_series["two_above_MA10"] = False
 
 for row in range(10, len(time_series)):
-    if (
-        time_series["above_MA10"].iloc[row]
-        and time_series["above_MA10"].iloc[row - 1]
-    ):
+    if ( time_series.iloc[row, 4] and time_series.iloc[row - 1, 4] ):
         # Note: two_above_MA10 is the last column.
         time_series.iloc[row, -1] = True
 
@@ -451,15 +444,12 @@ Sales: Delivery next Friday would be possible.
 Customer: Perfect. But we only need 3 desks."""
 
 response = client.responses.create(
-    model="MODEL_NAME",
+    model="gpt-6-luna",
     input="Extract the final order as JSON:\n" + conversation
 )
 
 print(response.output_text)
 ```
-
-Before class, replace `MODEL_NAME` with an available model and configure
-the API key through the environment variable `OPENAI_API_KEY`.
 
 A possible response is:
 
@@ -635,23 +625,25 @@ In all cases:
 
 {{< pagebreak >}}
 
-## Summary and announcements (15 minutes)
+## Summary and announcements
+
+**Cover the syntax review questions in the slide deck.**
 
 Reserve the final 15 minutes for student questions and exam preparation. Reiterate the Pandas exam scope and invite students to identify topics they want to review.
 
-**Exam**:
+::: {.callout-important title="Exam hints"}
 
-- Important to use standard Python functions that were covered in class (no f-strings!)
+**Python**
 
-::: {.callout-important title="Exam hints: Pandas"}
+- Use standard Python functions that were covered in class (no f-strings!).
+- An assignment does not display its result. If the task asks to display the assigned DataFrame or Series, enter its variable name as a separate expression.
+- Use ChatGPT to compare the slides with the parts that are excluded. Prepare for those where you are not yet well prepared.
 
-Make the output convention explicit before students work on Pandas exam questions:
+**Pandas**: Make the output convention explicit:
 
 - Assume each Pandas command is entered directly into the interactive Python console.
   A bare expression, such as `sales.head()` or `sales['Region']`, displays its result automatically; do not wrap it in `print()`.
   Clarify that this console convention is for Pandas questions; for regular Python program tasks, use `print()` when the instructions ask for output.
-- An assignment does not display its result. If the task asks to display the assigned DataFrame or Series, enter its variable name as a separate expression.
-- Use ChatGPT to compare the slides with the parts that are excluded. Prepare for those where you are not yet well prepared.
 
 :::
 
