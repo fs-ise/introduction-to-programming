@@ -1,6 +1,17 @@
 project:
   type: website
   output-dir: _site
+  render:
+    - "*.qmd"
+    - "**/*.qmd"
+    - "*.md"
+    - "**/*.md"
+    - "*.ipynb"
+    - "**/*.ipynb"
+    - "*.Rmd"
+    - "**/*.Rmd"
+    - "!notes/"
+    - "!teaching_notes.qmd"
   pre-render: python scripts/generate_materials_overview.py
 metadata-files:
   - course.yml

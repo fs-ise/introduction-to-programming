@@ -5,7 +5,6 @@
 | Material | Type |
 |---|---|
 | [Excel cheat sheet](materials/excel-cheat-sheet.pdf) | PDF |
-| [Excel setup](materials/excel_setup.html) | Web page |
 | [Loan illustrations](materials/loans.html) | Web page |
 
 ## Data
