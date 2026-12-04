@@ -1,7 +1,7 @@
 import pandas as pd
 
 # 1 Read the file "Chipotle.csv" into a dataframe named chipo.
-chipo = pd.read_csv("data/Chipotle.csv")
+chipo = pd.read_csv("Chipotle.csv")
 
 # 2 Display the first 10 entries
 chipo.head(10)

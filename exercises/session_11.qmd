@@ -8,6 +8,14 @@ execute:
 jupyter: python3
 ---
 
+```{python}
+#| include: false
+
+import os
+
+os.chdir("../materials/data")
+```
+
 ::: {.direction}
 
 The synthetic dataset contains 5,000 observations: 250 dates for each of four
@@ -24,7 +32,7 @@ regions and five products. Its first five rows are:
 Complete the tasks in the single Python file below. Its task statements are
 written as Python comments. Save your work in this file.
 
-Download the [`sales_timeseries.csv`](https://raw.githubusercontent.com/fs-ise/introduction-to-programming/refs/heads/main/materials/data/synthetic_sales_timeseries.csv) CSV file and save it in your working directory.
+Download [`synthetic_sales_timeseries.csv`](https://raw.githubusercontent.com/fs-ise/introduction-to-programming/refs/heads/main/materials/data/synthetic_sales_timeseries.csv) and save it in your working directory, alongside the Python file or in the folder you select as the working directory.
 
 ```python
 {{< include ../materials/session_11/analyze_synthetic_sales.py >}}
@@ -33,14 +41,6 @@ Download the [`sales_timeseries.csv`](https://raw.githubusercontent.com/fs-ise/i
 :::
 
 ::: {.sol}
-
-```{python}
-#| include: false
-
-import os
-
-os.chdir("../materials/data")
-```
 
 ```{python}
 #| echo: false
@@ -137,6 +137,7 @@ n = 10
 
 for row in range(n - 1, len(time_series)):
     # Note: MA10 is column index 2.
+    # Use `row + 1` because upper bound is excluded in iloc
     time_series.iloc[row, 2] = time_series.iloc[row - n + 1 : row + 1, 1].mean()
 
 first_average = time_series.iloc[n - 1, 2]
@@ -153,25 +154,39 @@ time_series[["date", "turnover", "MA10"]].head(15)
 
 ### 8. Calculate the moving average with a function
 
+::: {.callout-warining title="Create a new file"}
+Copy the code from task 7 to a new Python file. This makes sure that the function definition
+precedes the call and no predefined variables interfere with it.
+:::
+
 The function accepts a window size, making it reusable for different window
 sizes. This is an advanced task beyond the exam materials. It
 recalculates the values directly in the existing `MA10` column, overwriting
 the values calculated by the loop above.
 
 ```{python}
+import pandas as pd
+
 def calculate_moving_average(data_frame, window_size):
     data_frame["MA10"] = None
 
     for row in range(window_size - 1, len(data_frame)):
-        # Note: MA10 is column index 2.
         data_frame.iloc[row, 2] = data_frame.iloc[
             row - window_size + 1 : row + 1, 1
         ].mean()
 
     return data_frame["MA10"]
 
-calculate_moving_average(time_series, 10)
+sales = pd.read_csv("synthetic_sales_timeseries.csv")
+sales["date"] = pd.to_datetime(sales["date"])
 
+time_series = sales.loc[
+    (sales["region"] == "North") & (sales["product"] == "Laptop"),
+    ["date", "turnover"],
+]
+time_series = time_series.sort_values("date")
+
+calculate_moving_average(time_series, 10)
 time_series[["MA10"]].head(15)
 ```
 

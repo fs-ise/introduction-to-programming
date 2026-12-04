@@ -2,27 +2,39 @@
 title: "Feedback"
 ---
 
-- Create interactive practice materials based on [quarto-live (pyodide)](https://r-wasm.github.io/quarto-live/) (supports pandas)? Maybe based on a survey of the most urgent areas?
-- Python exercise: add numbers and semantic script names (e.g., `1_manipulate_countries.py`)
-- Prefer `df.pivot_table(...)` over `df.pivot_table(df)` for consistency with previous DataFrame methods (such as `df.groupby()`, `df.desribe()`).
+## 2026-WiSe
+
+## To check/sort
+
 - Session 6: double-check the exercises/examples involving the counting of countries. They often build on the special case that countries are unique and count rows (or continents) instead.
-- For `xticks`: prefer `len(df)` to `len(df["colname"])` (Slides p.45 + exercises)
-- Slides: add numbers to tasks (local subtasks; maybe even global) to facilitate communication with tutors
-- Tracks/groups: based on OS (Mac with a Mac instructor, Windows with a Windows instructor)?
-- Add an exercise for mixed references.
-- Links to the excel files/sheets and python scripts/data files should be on the slides
-- Slide 21: Correct the typo and spell **sophisticated** with `ph`.
 - Exped.xlsx: should Transid be an incrementing index? in this case, it does not differ from the default/artificial index... It may be a more reasonable example if the new index differs from the one created by default.
-- Use ChatGPT to systematically compare assignments with solutions (check for discrepancies).
-- Introduce general rules: Questions on exams only at the end. For all.
 - In-page anchors for Canvas pages would be helpful to direct students to relevant resources more efficiently. Avoids "Go to canvas, select the course, go to this area, ...".
-- Prepare debugging overview with QR codes in teaching notes
-- Listexercise2.py: Correction: Replaced `x.remove(2)` with `x.pop(2)` because on p. 97, the task requires removing the element at index 2 (the center position), not the element with the value `2`.
+- Tracks/groups: based on OS (Mac with a Mac instructor, Windows with a Windows instructor)? - Note: tracks are not just for ITP. Assignment cannot be done according to OS.
+- Python exercise: add numbers and semantic script names (e.g., `1_manipulate_countries.py`)
 - In the API part, include an example of querying the openai API, showing how LLMs can be used in a Python script through the same API access mechanisms.
+
+## Shared materials
+
+- Slide 21: Correct the typo and spell **sophisticated** with `ph`.
+- Slides: add numbers to tasks (local subtasks; maybe even global) to facilitate communication with tutors
+- Excel: Add an exercise (e.g., painter) for mixed references.
+- Share Excel Task collection one File and additional painter exercises
+- Links to the excel files/sheets and python scripts/data files should be on the slides
+- Prefer `df.pivot_table(...)` over `df.pivot_table(df)` for consistency with previous DataFrame methods (such as `df.groupby()`, `df.desribe()`).
+- For `xticks`: prefer `len(df)` to `len(df["colname"])` (Slides p.45 + exercises)
+- Listexercise2.py: Correction: Replaced `x.remove(2)` with `x.pop(2)` because on p. 97, the task requires removing the element at index 2 (the center position), not the element with the value `2`.
+
+## My materials/course logistics
+
+- Introduce general rules: Questions on exams only at the end. For all.
+- Prepare debugging overview with QR codes in teaching notes
 - Teaching notes: generally start with summary of learning objectives for the session (as in session 9)?
-- Loops: after if (with figure illustration), introduce while (before for loops): if the condition is true, after the block, it continues to check the condition instead of proceeding with the next block. Intuitively, this means some part of the condition needs to change in the block to prevent infinite loops. Then illustrate that list iterations with while are cumbersome and much easier with for.
-  See: https://chatgpt.com/c/94788317-a418-8322-836c-261cd1f668d9
-- Share Excel Task collection one File and additional painter exercises wir pr/team
-- Notes. For each Session, start with recommend spyder Setup (variables pane activated?) in "instructor callout"
 - Color-coding: in-class exercises as green boxes; homework (including flexible in-class/homework exercises) as grey boxes
 - Consider adding additional "challenging extensions" to the exercises (for students who complete the task early)
+- Notes. For each Session, start with recommend spyder Setup (variables pane activated?) in "instructor callout"
+- Loops: after if (with figure illustration), introduce while (before for loops): if the condition is true, after the block, it continues to check the condition instead of proceeding with the next block. Intuitively, this means some part of the condition needs to change in the block to prevent infinite loops. Then illustrate that list iterations with while are cumbersome and much easier with for. See [ChatGPT conversation](https://chatgpt.com/c/94788317-a418-8322-836c-261cd1f668d9)
+- Use ChatGPT to systematically compare assignments with solutions (check for discrepancies).
+
+### Optional extensions
+
+- Create interactive practice materials based on [quarto-live (pyodide)](https://r-wasm.github.io/quarto-live/) (supports pandas)? Maybe based on a survey of the most urgent areas?

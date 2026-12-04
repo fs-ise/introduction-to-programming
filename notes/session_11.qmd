@@ -8,6 +8,14 @@ execute:
 jupyter: python3
 ---
 
+```{python}
+#| include: false
+
+import os
+
+os.chdir("../materials/data")
+```
+
 Notes:
 
 - TODO: prep scenario for AI demonstration, test API (set environment variable `OPENAI_API_KEY`)
@@ -50,14 +58,6 @@ flowchart
 We will cover the Pandas time-series material toward the end of the session.
 We will start with repetition and additional exercises close to the exam level.
 :::
-
-```{python}
-#| include: false
-
-import os
-
-os.chdir("../materials/data")
-```
 
 Use the [Session 11 exercise](../exercises/session_11.qmd) and its
 [Python file](../materials/session_11/analyze_synthetic_sales.py) with the
@@ -401,9 +401,7 @@ rates.plot(x="date", y="rate", rot=45, figsize=(6, 3))
 
 :::
 
-This exercise fits within the 20-minute informational-API segment. The first
-part is instructor-led; students then make one small change and interpret the
-result.
+**Connection to AI APIs: The previous example was a public API - next, we will use one that requires authentication (openAI wants to know what account to charge for the tokens).
 
 {{< pagebreak >}}
 
@@ -447,6 +445,7 @@ response = client.responses.create(
 )
 
 print(response.output_text)
+# Note: Process further with `json.loads(response.output_text)`
 ```
 
 A possible response is:
@@ -537,13 +536,12 @@ Distinguish three roles of AI:
 
 - Have you used AI to learn Python or solve programming problems?
   What worked well? What did not?
-- If AI can generate Python code, why do we still need to learn Python?
 - When would you implement functionality using conventional Python
   rather than integrating an LLM into the application?
 - How would you determine whether AI-generated code works correctly?
 - What happens when the code works for the provided example but
   fails for different inputs?
-- Who is responsible for the correctness of AI-generated software?
+- Anyone who used LLMs **not through the Web interface**? (recommend integrated development environments)
 
 ### Outlook: from chatbots to AI-assisted development environments
 

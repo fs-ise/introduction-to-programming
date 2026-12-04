@@ -5,11 +5,18 @@ slide_range: "1–22"
 event_id: null
 ---
 
+::: {.callout-note title="Instructor setup: presentation laptop"}
+The repository keeps datasets in `materials/data/` and scripts in
+`materials/session_04/`. For the presentation, copy the files needed for the
+demonstrations into `Documents/itp/` and use that folder as Spyder's working
+directory.
+:::
+
 ::: {.callout-note title="Preparation"}
 
 - Install Spyder on the machine and run `Spydersetup.py` (Note: students already completed `Spydersetup.py` in the setup sessions!)
-- Before the pandas exercises, introduce the `data.zip` archive available in Canvas. Confirm that students have extracted its datasets into a `data/` folder.
-- Transfer files to laptop/open environment
+- Before the pandas exercises, introduce the `data.zip` archive available in Canvas. Confirm that students have copied its datasets into the folder they will use as their working directory.
+- Before class, copy the required datasets and demonstration scripts into `Documents/itp/` on the presentation laptop.
 - Create a reminder to inform tutors about the exercises that we completed and those that should be discussed in the tutoring sessions (use the session pages at the beginning of the notes)
 - For the Spyder demonstration, reuse one script per dataset and comment out earlier examples as you progress. Keep exercise scripts separate.
 - Spyder shortcut for live coding: `Ctrl`+`1` comments or uncomments the current line.
@@ -44,6 +51,8 @@ flowchart
   end
 
 ```
+
+{{< pagebreak >}}
 
 If Python does not work on student machines, a solution may be to use  
 <https://peter-rossbach.github.io/Python-Werkstatt/>:
@@ -102,17 +111,22 @@ Explain spyder interface:
 ![](../images/spyder-interface.png){width=90%}
 
 ::: {.callout-note title="Spyder working directory"}
-For the exercises, work from the `materials/` directory and keep this as Spyder's **current working directory**.
+Demonstrate the complete file setup before running a script:
 
-Spyder may otherwise change the working directory when running a script (especially an unsaved script). To prevent this, open **Tools → Preferences → Run** and configure the working directory to use the **current working directory**, rather than the directory of the file being executed.
+1. In File Explorer or Finder, create `Documents/itp/`.
+2. Copy the required data files into this folder. Extract the files from `data.zip` directly into it, rather than leaving them in a nested folder.
+3. Open the demonstration script and use **File → Save As** to save a copy in `Documents/itp/`. Keep each script as a separate file in this folder.
+4. In Spyder, select `Documents/itp/` as the **current working directory**. In **Tools → Preferences → Run**, configure Spyder to use the current working directory when running a script.
+5. Confirm that Spyder's working-directory field displays a path ending in `Documents/itp/`. Then run an example that reads a data file by its filename.
 
 :::
 
 
-::: {.callout-warning title="Do not work on environment setup in the session"}
+::: {.callout-warning title="Limit installation troubleshooting"}
 
-If it does not work for some students, ask them to work together with someone where it works.
-Setup was supposed to be completed in the first sessions.
+Show students the working-folder setup above. If Python or Spyder itself does
+not work after the setup sessions, pair the student with someone whose setup
+works rather than troubleshooting the installation during class.
 
 :::
 
@@ -322,9 +336,9 @@ Break — 10 minutes
 ::: {.callout-important title="Student errors"}
 In this part, students typicall need assistance in setting up the working directory.
 
-- Clarify expectation: this takes time, we will do it together
-- Give a clear example (my directory, store all files and scripts, how to select it as the working directory in Spyder)
-- Script must be stored in the working directory (check/compare!), otherwise, Spyder will automatically set the working directory to the directory of the script
+- Clarify that file setup takes time and work through it together.
+- Demonstrate `Documents/itp/`: copy the data files there and save a separate copy of each script in the same folder.
+- In Spyder, select that folder as the working directory and confirm it in Spyder's working-directory field.
 - Ask students to help each other
 - Announce the exercise (p.22) early, explain `data.head()`, etc., and be available to help with setup afterwards. 
 - Praise for perseverence
@@ -349,7 +363,7 @@ import pandas as pd
 :::
 
 ::: {.callout-important title="Required datasets"}
-Download `data.zip` from Canvas and extract its files into a `data/` folder. The archive contains `Bikesales.csv`, `Bikesales.xlsx`, `Exped.xlsx`, and `Sales.xlsx`.
+Download `data.zip` from Canvas and extract `Bikesales.csv`, `Bikesales.xlsx`, `Exped.xlsx`, and `Sales.xlsx` directly into the working folder. For the presentation laptop, use `Documents/itp/`.
 :::
 
 The `Bikesales.xlsx` file used below is provided in Canvas as part of `data.zip`.
@@ -357,7 +371,7 @@ The `Bikesales.xlsx` file used below is provided in Canvas as part of `data.zip`
 The final expression displays the DataFrame in an interactive environment.
 
 ```python
-data = pd.read_excel("data/Bikesales.xlsx")
+data = pd.read_excel("Bikesales.xlsx")
 data
 ```
 
@@ -366,12 +380,12 @@ data
 ## Slide 18 — Working directory and file paths
 
 ::: {.callout-important title="Working directory"}
-During classroom demonstrations, the instructor selects the repository's `materials/` directory as the working directory in Spyder. A **relative file path** is interpreted relative to the current working directory, which can be selected in Spyder and is not necessarily the directory containing the Python script currently open in the editor.
+Use the `Documents/itp/` folder set up at the start of the session. A **relative file path** is interpreted relative to the current working directory, which can be selected in Spyder and is not necessarily the directory containing the Python script currently open in the editor.
 
-Students should select their own working directory—for example, the folder containing their downloaded course materials—and adapt relative paths to their own folder structure. If they reproduce the course folder structure and select its parent `materials/` directory, the example paths work without modification. They should not copy an instructor-specific absolute path.
+Have students create a folder for the exercise, copy the required data files into it, and save their scripts there. Selecting that folder as the working directory lets the examples use the filenames directly. Students should use their own folder rather than copying an instructor-specific absolute path.
 :::
 
-Show how to create a working directory in Explorer/Finder, select it in Spyder, store the script in the same directory and access the file using pandas:
+Reinforce the setup by showing how to select the folder in Spyder and access a file in it using pandas:
 
 ![](../images/spyder_working_directory.png)
 
@@ -382,18 +396,14 @@ import os
 print(os.getcwd())
 ```
 
-::: {.callout-important title="Working directory: OS Errors"}
+::: {.callout-important title="Finding the folder in Explorer or Finder"}
 
-**Windows**: The raw-string prefix `r` prevents backslashes from being interpreted as escape sequences:
+Use Spyder's working-directory selector rather than typing a machine-specific
+path into a code example.
 
-```python
-os.chdir(r'D:\Dropbox\Lehre\Introduction to Programming\Presentation')
-```
-
-**MacOS**:
-
-- In *Finder*, use `option`+`command`+`p` to access the path (or `option`+`command`+`c` to copy it^).
-- Finder → View → Show Path Bar
+- **Windows:** In File Explorer, use the address bar to locate `Documents/itp/`.
+- **macOS:** In Finder, use `option`+`command`+`p` to show the path bar, or
+  `option`+`command`+`c` to copy the path.
 :::
 
 ## Slide 17 — Inspecting a DataFrame
@@ -408,10 +418,10 @@ data.dtypes
 
 ## Slide 19 — Reading CSV files
 
-The relative path is resolved against the active working directory. `Bikesales.csv` is in the archive's `data/` folder.
+The relative path is resolved against the active working directory.
 
 ```python
-data = pd.read_csv("data/Bikesales.csv")
+data = pd.read_csv("Bikesales.csv")
 ```
 
 ## Slide 20 — Loading, previewing, and exporting data
@@ -420,12 +430,12 @@ data = pd.read_csv("data/Bikesales.csv")
 [`../materials/data/Exped.xlsx`](../materials/data/Exped.xlsx){.teaching-button .teaching-button-exercise}
 :::
 
-`Exped.xlsx` is included in the Canvas `data.zip` archive. `head()` previews the first rows; `index=False` avoids writing the DataFrame index as an extra CSV column. Generated files go in `outputs/`, separate from input data.
+`Exped.xlsx` is included in the Canvas `data.zip` archive. `head()` previews the first rows; `index=False` avoids writing the DataFrame index as an extra CSV column. Generated files go in an `outputs/` subfolder of the working directory, separate from input data. Create that folder before running the export example if it does not already exist.
 
 ```python
 import os
 
-exped = pd.read_excel("data/Exped.xlsx")
+exped = pd.read_excel("Exped.xlsx")
 exped.head()
 
 exped.to_csv("outputs/Exped.csv", index=False)

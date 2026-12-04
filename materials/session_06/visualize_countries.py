@@ -1,6 +1,6 @@
 import pandas as pd
 
-countries = pd.read_csv("data/countries.csv")
+countries = pd.read_csv("countries.csv")
 
 countries.plot(
     x="Country", y=["Population", "Area", "GDP"], xticks=range(len(countries)), rot=75

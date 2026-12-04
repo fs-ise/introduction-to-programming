@@ -1,7 +1,7 @@
 import pandas as pd
 
 # 1 Read the file "Homes_Florida.xlsx" into a dataframe named homes.
-homes = pd.read_excel("data/Homes_Florida.xlsx")
+homes = pd.read_excel("Homes_Florida.xlsx")
 
 # 2 Create a new column named Profit that contains
 # the profit made on each house transaction.
@@ -17,8 +17,7 @@ homes.groupby("Area")["Profit"].sum().plot(kind="bar", x="Area", y="Profit")
 # 5 Calculate the average profit as a percentage of the sales price
 # for houses smaller than 2,000.
 (
-    homes.loc[homes.Size < 2000, "Profit"]
-    / homes.loc[homes.Size < 2000, "Sales_Price"]
+    homes.loc[homes.Size < 2000, "Profit"] / homes.loc[homes.Size < 2000, "Sales_Price"]
 ).mean() * 100
 
 # 6 How many houses that are 6 years old are larger than 2,000 square meters?
@@ -26,9 +25,7 @@ homes.loc[(homes.Age == 6) & (homes.Size > 2000)].count()
 homes.loc[(homes.Age == 6) & (homes.Size > 2000), "ID"].count()
 
 # 7 How many houses with 3 or 4 bedrooms are older than 6 years?
-homes.loc[
-    (homes.Bedrooms >= 3) & (homes.Bedrooms <= 4) & (homes.Age > 6), "ID"
-].count()
+homes.loc[(homes.Bedrooms >= 3) & (homes.Bedrooms <= 4) & (homes.Age > 6), "ID"].count()
 homes.loc[
     ((homes.Bedrooms == 3) | (homes.Bedrooms == 4)) & (homes.Age > 6), "ID"
 ].count()

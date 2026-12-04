@@ -12,7 +12,7 @@ import pandas as pd
 
 
 # 3. Explore rows and columns with iloc and loc.
-# Use iloc[0:5, [0, 2, 3]] to display rows 0 to 4 and columns at positions 0,
+# Use iloc to display rows 0 to 4 and columns at positions 0,
 # 2, and 3. Use loc to display rows with labels 0 to 4 and columns date,
 # product, and turnover.
 
@@ -37,10 +37,10 @@ import pandas as pd
 # values.
 
 
-# 8. Extract the loop calculation into a function named
-# calculate_moving_average. The function should take a DataFrame and window
-# size, and return a Series of moving averages for the turnover column.
-# The function overwrites the MA10_loop column when it stores its results.
+# 8. Create a new Python script and copy the solution for task 7. Extract the loop
+# calculation into a function name calculate_moving_average. The function should 
+# take a DataFrame and window size, and return a Series of moving averages for the 
+# turnover column. The function overwrites the MA10_loop column when it stores its results.
 # Making the window size flexible is an advanced task beyond the exam materials.
 # Use the function to add a column named MA10_function. Display the first 15
 # values of both moving-average columns.

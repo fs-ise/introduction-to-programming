@@ -59,7 +59,7 @@ At the beginning: we leave the column empty.
 ```{python}
 import pandas as pd
 
-sales = pd.read_excel("../materials/data/Sales.xlsx")
+sales = pd.read_excel("Sales.xlsx")
 # briefly explore `sales`
 pd.pivot_table(
     sales,
@@ -216,7 +216,7 @@ Input variables describe the observations, while the target variable is the valu
 `x` contains the predictor variables and `y` contains the target variable. The following demonstrations are sequential and reuse these arrays.
 
 ```{python}
-students = pd.read_csv("../materials/data/Student_performance.csv")
+students = pd.read_csv("Student_performance.csv")
 print(students.head(2))
 ```
 

@@ -80,7 +80,7 @@ selecto expressions calculate the same sums using label-based and position-based
 ```{python}
 import pandas as pd
 
-exped = pd.read_excel("../materials/data/Exped.xlsx")
+exped = pd.read_excel("Exped.xlsx")
 
 # display first:
 exped.loc[:, 'REVENUE']
@@ -187,7 +187,7 @@ With no explicit column selection, `plot()` includes all numerical columns by de
 ```{python}
 import pandas as pd
 
-temps = pd.read_csv("../materials/data/temperatures.csv")
+temps = pd.read_csv("temperatures.csv")
 temps.head()
 ```
 

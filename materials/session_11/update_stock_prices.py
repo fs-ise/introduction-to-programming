@@ -31,7 +31,7 @@ data = r.json()
 # data
 nel_asa = data["Global Quote"]["05. price"]
 
-stocks = pd.read_csv("data/Stocks.csv")
+stocks = pd.read_csv("Stocks.csv")
 stocks.loc[len(stocks)] = [date_, ibm, dt_bank, xiaomi, nel_asa]
 os.makedirs("outputs", exist_ok=True)
 stocks.to_csv("outputs/Stocks.csv", index=False)

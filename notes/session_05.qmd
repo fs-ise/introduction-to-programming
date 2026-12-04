@@ -46,9 +46,9 @@ Reiterate working directory setup as a first step to solving the homework exerci
 
 Checklist for :
 
-- **File explorer:** Put the Python script and the Excel/CSV file in **folder X**.
+- **File explorer:** Put the Python script and Excel/CSV file in **folder X**. For the presentation laptop, use `Documents/itp/` as folder X.
 - **Set Spyder to folder X:** In Spyder, set the **working directory** in the top-right directory field to folder X.
-- **Open the script** from this same folder and verify that its path points to X.
+- **Open the script** from folder X and verify that Spyder uses folder X as the working directory when running it.
 - **Match**: use `read_excel()` to read and Excel file, `read_csv()` to read a CSV file.
 - **Load with a relative path:** Run the script using only the filename:
 
@@ -70,7 +70,7 @@ os.getcwd()
 ```
 
 ::: {.callout-warning}
-- Upon running a script, Spyder changes the working directory to the path where the script is saved.
+- Spyder may change the working directory to the path where the script is saved. Keeping the script and data in folder X makes this setup work; otherwise, configure Spyder to use folder X when running the script.
 - If you cannot open an Excel/CSV file: fix it later. Work with your neibour.
 :::
 

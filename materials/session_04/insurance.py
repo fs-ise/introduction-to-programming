@@ -1,6 +1,6 @@
 import pandas as pd
 
-insurance = pd.read_excel("data/insurance.xlsx")
+insurance = pd.read_excel("insurance.xlsx")
 print(insurance.shape)
 print(insurance.head())
 print(list(insurance))
