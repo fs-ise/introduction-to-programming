@@ -18,12 +18,6 @@ Notes:
 - Keep the LLM API illustration instructor-led (no student coding); students do not need API credentials.
 - Frankfurter's public API requires no API key. Its rates are daily reference rates, not live trading prices.
 
-## macOS: Spyder crashes after an update
-
-[Spyder macOS troubleshooting guide](https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html) for the separate-environment workaround:
-
-{{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html width=180 height=180 >}}
-
 ```{mermaid}
 %%| fig-width: 6
 
@@ -163,6 +157,8 @@ time_series.shape
 time_series.head()
 ```
 
+{{< needspace 15 >}}
+
 ### 7. Calculate a moving average with a loop
 
 Initialize `MA10_loop` with empty values. Starting at row 9, calculate the mean
@@ -196,6 +192,8 @@ first_average == first_ten_mean
 ```{python}
 time_series[["date", "turnover", "MA10_loop"]].head(15)
 ```
+
+{{< needspace 15 >}}
 
 ### 8. Calculate the moving average with a function
 

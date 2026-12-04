@@ -35,6 +35,14 @@ Download the [`sales_timeseries.csv`](https://raw.githubusercontent.com/fs-ise/i
 ::: {.sol}
 
 ```{python}
+#| include: false
+
+import os
+
+os.chdir("../materials/data")
+```
+
+```{python}
 #| echo: false
 
 import pandas as pd
@@ -48,9 +56,7 @@ After reading the file, use `pd.to_datetime()` to convert the `date` column to
 datetime values.
 
 ```{python}
-sales = pd.read_csv(
-    "../materials/data/synthetic_sales_timeseries.csv",
-)
+sales = pd.read_csv("synthetic_sales_timeseries.csv")
 sales["date"] = pd.to_datetime(sales["date"])
 sales.head()
 ```

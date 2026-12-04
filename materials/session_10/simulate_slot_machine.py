@@ -88,10 +88,9 @@ else:
     print("You have lost:", result)
 
 
-# e) Modify the program so that the user can decide at the end
-# of each game whether to play again.
-# Use the resulting numbers from the previous game as the
-# initial values for the next game.
+# e) Modify the program so that the user can decide at the end of each game
+# whether to play again. Use the resulting numbers from the previous game as
+# the initial values for the next game.
 
 def run_Slotmachine(result):
     for i in range(3):
@@ -108,10 +107,8 @@ play_again = True
 
 while play_again:
     result = run_Slotmachine(result)
-
     if result[0] == result[1] == result[2]:
         print("You have won:", result)
     else:
         print("You have lost:", result)
-
     play_again = input("Play again? (y/n): ") == "y"

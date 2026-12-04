@@ -11,14 +11,13 @@ jupyter: python3
 ---
 
 ```{python}
-#| echo: false
+#| include: false
 
 from IPython.core.interactiveshell import InteractiveShell
-from pathlib import Path
 import os
 
 InteractiveShell.ast_node_interactivity = "all"
-os.chdir(Path("../materials/data").resolve())
+os.chdir("../materials/data")
 
 import matplotlib.pyplot as plt
 

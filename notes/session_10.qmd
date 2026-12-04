@@ -333,7 +333,7 @@ print("Sum of squares:", total)
 
 ## Slides 121–122 — Functions
 
-Order, in-session: 1, 4, 5, 6 (if time permits).
+In-session: 1, 4, 5, 6 (if time permits).
 Assign 2,3 as homework.
 
 1. Write a function count_digits(int)
@@ -362,6 +362,8 @@ Assign 2,3 as homework.
 
 {{< teaching-file ../materials/session_10/calculate_combinations.py >}}
 
+{{< pagebreak >}}
+
 6. Write a program that simulates a slotmachine
 
 {{< teaching-file ../materials/session_10/simulate_slot_machine.py >}}
@@ -369,14 +371,12 @@ Assign 2,3 as homework.
 ## Slide 125 — Using an external module
 
 Modify one of the previous scripts to move the function out into a separate file (module) and import it.
-
 The module name acts as a namespace prefix.
 
 ```python
 import math
 
 print(math.sin(5))
-print(math.sin(math.pi))
 ```
 
 {{< needspace 10 >}}
