@@ -8,6 +8,19 @@ execute:
 jupyter: python3
 ---
 
+```{python}
+#| include: false
+
+import os
+
+# The combined notes PDF shares the working directory changed by earlier sessions.
+if not os.path.isfile("synthetic_sales_timeseries.csv"):
+    if os.path.isdir("materials/data"):
+        os.chdir("materials/data")
+    else:
+        os.chdir("../materials/data")
+```
+
 Notes:
 
 - TODO: prep scenario for AI demonstration, test API (set environment variable `OPENAI_API_KEY`)

@@ -2,6 +2,8 @@
 title: "Feedback"
 ---
 
+Develop foundations in `foundations` branch.
+
 ## 2026-WiSe
 
 ## To check/sort
@@ -15,7 +17,7 @@ title: "Feedback"
 
 ## Shared materials
 
-- Slide 21: Correct the typo and spell **sophisticated** with `ph`.
+- General spellcheck
 - Slides: add numbers to tasks (local subtasks; maybe even global) to facilitate communication with tutors
 - Excel: Add an exercise (e.g., painter) for mixed references.
 - Share Excel Task collection one File and additional painter exercises
