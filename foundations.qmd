@@ -1,0 +1,23 @@
+---
+title: "Foundations"
+---
+
+## Excel
+
+- **Business relevance:** Spreadsheets support mission-critical business processes and decision-making [@Grossman2007].
+- **Typical errors:** Spreadsheet errors are widespread, even in relatively simple models [@Powell2008; @Panko1998].
+- **Error detection:** Identifying spreadsheet errors is challenging and depends on how spreadsheets are presented and reviewed [@Galletta1996].
+- **Best practices:** Structured design and appropriate training can improve spreadsheet quality [@Kreie2000].
+
+**Separate data from calculations.** Distinguish between data cells, which contain given values, and calculated cells, which contain formulas.
+Use consistent formatting to make this distinction visible.
+This improves spreadsheet transparency, maintainability, and auditability (adapted from @HillierHillier2019, Chapter 4).
+
+## Python
+
+- **Active learning:** Prioritize hands-on programming exercises and opportunities to practice independently [@Zhang2013; @Medeiros2019].
+- **Business relevance:** Introduce programming through meaningful business problems and data analytics applications [@Xu2021].
+- **Manage complexity:** Use a syntactically accessible programming language and introduce concepts progressively [@Koulouri2014].
+- **Conceptual understanding:** Explicitly address common misconceptions regarding variables, control flow, and program execution [@Qian2017].
+- **Scaffolding:** Progress from predicting and explaining existing code to modifying examples and developing independent solutions [@Sentance2019].
+- **Knowledge transfer:** Connect programming concepts to students' existing knowledge of spreadsheets and computational problem-solving [@Frydenberg2026].
