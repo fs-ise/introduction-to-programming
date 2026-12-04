@@ -8,14 +8,6 @@ execute:
 jupyter: python3
 ---
 
-```{python}
-#| include: false
-
-import os
-
-os.chdir("../materials/data")
-```
-
 Notes:
 
 - TODO: prep scenario for AI demonstration, test API (set environment variable `OPENAI_API_KEY`)

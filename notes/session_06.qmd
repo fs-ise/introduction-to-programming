@@ -5,6 +5,14 @@ slide_range: "37–56"
 event_id: null
 ---
 
+```{python}
+#| include: false
+
+import os
+
+os.chdir("../materials/data")
+```
+
 Take notes separately on the solutions discussed with the students in this track.
 
 ::: {.callout-tip title="Track solution progress"}

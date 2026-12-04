@@ -71,6 +71,7 @@ Programming:
 
 - Sit in rows where you can read the screen well
 - Show **excercises.xlsx** in Canvas for Download.
+- Remind students that they were expected to complete the self-study booklet before this session, and tell them about the first-week tutor session for remaining questions and installation support.
 - Tutoring sessions start with the **Python** part of the course.
 
 ::: {.callout-note}
@@ -80,6 +81,8 @@ Any questions?
 ### For a successful course
 
 I hope you enjoy the course, learn a lot, and develop skills you can actually use.
+
+Reassure students that they are not expected to become programmers. Basic understanding of programming and the ability to describe problems formally are useful skills. Explain that the Excel part is designed to be manageable and offers good opportunities to earn strong marks, while the Python/Pandas part will be somewhat more demanding. Normalize anxiety about programming and encourage students to ask questions, use the available support, and make progress step by step.
 
 * **Show up and engage consistently.** This is a challenging course for many students, and regular participation is critical to success. Come to class regularly and keep working through the problem sets.
 * **Expect challenges and ask for help.** It is okay if a problem is hard at first—that is where learning happens. The important thing is not to stay stuck: ask questions and let me guide you so you can make progress.

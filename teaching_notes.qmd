@@ -9,9 +9,21 @@ These notes help another instructor or teaching assistant run the course.
 ## Course-level preparation
 
 - Review the syllabus and session notes before the semester starts.
+- Confirm that the self-study booklet (for **Spyder setup**) is available on the course page and that students can access the German version in the attachment.
+  Tell students to complete the booklet before the first session.
 - Run the external checks configured for the instantiated repository after metadata changes.
 - Run `make site` before publishing substantial updates.
 - Create a reminder to upload solutions for Excel, Python, Mock exams, exam hints.
+
+## Tutor coordination
+
+Lecturers coordinate the one to three tutors who support the Python sessions. The module coordinator shares the tutors' names and details; their names and session assignments are available in Canvas. Inform students where to find this information.
+
+In the last week of August, lecturers hold an introductory session to meet the tutors, introduce the course, and answer their questions.
+
+Tutoring begins with the Python sessions; tutors are not available during the Excel part. Tutors support the lectures but do not replace them. If students who missed a lecture ask tutors to explain its material, tutors should recommend that they attend the lecture.
+
+Lecturers may delegate some Python exercises for discussion in tutor sessions. Use the relevant session notes to tell tutors which exercises were completed and which should be discussed in their sessions.
 
 ## Sessions
 
@@ -26,6 +38,11 @@ These notes help another instructor or teaching assistant run the course.
 - [Session 09 notes](notes/session_09.qmd)
 - [Session 10 notes](notes/session_10.qmd)
 - [Session 11 notes](notes/session_11.qmd)
+
+## After each session
+
+- Record how far the class got in the first pages of the printed `notes.pdf`, so the instructor can continue at the right point next time.
+- Upload the session's solutions to the course page at the end of each session.
 
 ## Continuous improvement
 

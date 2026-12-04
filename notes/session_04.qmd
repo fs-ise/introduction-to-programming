@@ -89,6 +89,10 @@ Then restart the Spyder kernel/IDE so it picks up the installed package.
 
 ## Slide 1 - Introductory discussion
 
+::: {.callout-note title="Set expectations for Python"}
+Remind students that they are not expected to become programmers. Python/Pandas is more demanding than the Excel part, so encourage students to take it step by step, ask questions, and use the tutor support available during the Python sessions.
+:::
+
 - Discuss why Python complements Excel for advanced analytics, regression, prediction, machine learning, and AI.
 - Contrast interpreted and compiled languages.
 - Motivate Python through **reusable libraries** and the “don't repeat yourself” principle.
