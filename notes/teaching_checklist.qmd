@@ -21,7 +21,7 @@
 | -------------------------------- | :--: |
 | **Course-specific questions**<br>Ask in class, a tutorial, or the course communication channel. | |
 | **Course resources (TODO: this should point to Canvas)**<br>Open the student guide.<br><https://fs-ise.github.io/introduction-to-programming/student_guide.html> | {{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide.html width=280 height=280 >}} |
-| **Excel language/regional settings**<br>Follow the Excel setup instructions.<br><https://fs-ise.github.io/introduction-to-programming/student_guide/excel-setup.html> | {{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide/excel-setup.html width=280 height=280 >}} |
+| **Excel language/regional settings**<br>Follow the Excel language settings guide.<br><https://fs-ise.github.io/introduction-to-programming/student_guide/language-settings.html> | {{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide/language-settings.html width=280 height=280 >}} |
 | **Python/Anaconda setup**<br>Follow the setup instructions on Canvas | |
 | **macOS: Spyder crashes after an update**<br>Follow the troubleshooting guide for the separate-environment workaround.<br><https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html> | {{< qrcode https://fs-ise.github.io/introduction-to-programming/student_guide/spyder-macos.html width=280 height=280 >}} |
 | **FS account, network, or IT**<br>Contact Frankfurt School IT Support.<br>[111@fs.de](mailto:111@fs.de) ; [+49 69 154008-111](tel:+4969154008111) | |

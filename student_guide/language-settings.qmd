@@ -30,7 +30,17 @@ Configurations that use German function names such as `WENN`, or semicolons betw
 1. In Office or Excel, go to **File → Options → Language** and set the display language to English.
 2. In Windows, go to **Settings → Time & language → Language & region** and set the regional format to an English region, preferably **English (United States)**.
 3. Check that the resulting settings use a period `.` as the decimal symbol and a comma `,` as the list separator.
-4. Restart Excel after changing these settings.
+4. If the separators do not match, set them manually:
+   1. Close Excel.
+   2. Press **`Win` + `R`**.
+   3. Enter **`intl.cpl`** and press Enter.
+   4. Click **Additional settings…**.
+   5. Under **Numbers**, set:
+      - **Decimal symbol:** `.`
+      - **Digit grouping symbol:** `,`
+      - **List separator:** `,`
+5. In Excel, make sure **File → Options → Advanced → Use system separators** remains enabled.
+6. Restart Excel after changing these settings.
 
 ## macOS
 

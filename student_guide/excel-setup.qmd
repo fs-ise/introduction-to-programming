@@ -1,21 +1,10 @@
 ---
-title: Excel setup
-format: html
+title: Excel setup (moved)
+format:
+  html:
+    include-in-header:
+      - text: |
+          <meta http-equiv="refresh" content="0; url=language-settings.html">
 ---
 
-Slides: "Parameters are separated by a comma in the English versions and by a semicolon in the German version of Excel."
-
-1. Close Excel.
-2. Press **`Win` + `R`**.
-3. Enter **`intl.cpl`** and press Enter.
-4. Click **Additional settings…**
-5. Under **Numbers**, set:
-
-* **Decimal symbol:** `.`
-* **Digit grouping symbol:** `,`
-* **List separator:** `,`
-6. Confirm with **OK** and restart Excel. The list separator determines whether Excel formulas use `,` or `;`.
-
-In Excel, ensure **File → Options → Advanced → Use system separators** remains enabled.
-
-For guidance on other platforms, see the [Excel language settings guide](language-settings.qmd).
+This page has moved to the [Excel language settings guide](language-settings.qmd). If you are not redirected automatically, follow that link.
