@@ -2,6 +2,8 @@
 title: "Feedback"
 ---
 
+TODO: add points from surveys_summary.md  and from the final evaluations
+
 Develop foundations in `foundations` branch.
 
 ## 2026-WiSe
@@ -18,13 +20,37 @@ Develop foundations in `foundations` branch.
 ## Shared materials
 
 - General spellcheck
+- Prefix exercises with "Exercise: ..." (e.g., including Excel: p. 7,10,14)
 - Slides: add numbers to tasks (local subtasks; maybe even global) to facilitate communication with tutors
+- Excel: Clients: "Each time you enter a client#, the name, address, city and State are automatically modified." -> formulate more explicitly as a task!
 - Excel: Add an exercise (e.g., painter) for mixed references.
 - Share Excel Task collection one File and additional painter exercises
 - Links to the excel files/sheets and python scripts/data files should be on the slides
 - Prefer `df.pivot_table(...)` over `df.pivot_table(df)` for consistency with previous DataFrame methods (such as `df.groupby()`, `df.desribe()`).
 - For `xticks`: prefer `len(df)` to `len(df["colname"])` (Slides p.45 + exercises)
 - Listexercise2.py: Correction: Replaced `x.remove(2)` with `x.pop(2)` because on p. 97, the task requires removing the element at index 2 (the center position), not the element with the value `2`.
+- Excel: Terminology in installment/annuity loans:
+      
+      Redemption” is not standard English terminology** for this table. It appears to mean a fixed repayment of principal.
+
+      Recommended labels:
+
+      | Current label       | Better label                             |
+      | ------------------- | ---------------------------------------- |
+      | Redemption (input)  | **Principal repayment per period**       |
+      | Redemption (column) | **Principal repayment** or **Principal** |
+      | Interest            | **Interest payment**                     |
+      | Remainder           | **Outstanding balance**                  |
+      | Sum                 | **Total payment**                        |
+      | Period              | **Payment period**                       |
+
+      Also specify whether **7% is an annual interest rate** and how frequently payments occur.
+
+      Because the principal repayment is fixed at 10,000, this is more precisely an **equal-principal loan** or **constant-amortization loan**. The total payment declines over time as the interest component decreases.
+
+- Excel: fix the grading formula for calculating the contribution of homework assignments to the overall grade (in VLOOKUP and XLOOKUP versions): currently contributes 1.5 points max. should be 10 points max (see my updated materials). This needs to be fixed in the Excel sheet (solution) and slide 36.
+- Python: consistent variable naming (e.g., p. 15: assigns Bikesales.xlsx to "data" - better: bikesales; this df is then used again in the next session, p.24)
+- Python p.34: Deleting rows and columns: start with the row delection (default axis=0 == rows), then show how to "permanently delete" and then how to delete columns (axis=1)
 
 ## My materials/course logistics
 
@@ -36,7 +62,14 @@ Develop foundations in `foundations` branch.
 - Notes. For each Session, start with recommend spyder Setup (variables pane activated?) in "instructor callout"
 - Loops: after if (with figure illustration), introduce while (before for loops): if the condition is true, after the block, it continues to check the condition instead of proceeding with the next block. Intuitively, this means some part of the condition needs to change in the block to prevent infinite loops. Then illustrate that list iterations with while are cumbersome and much easier with for. See [ChatGPT conversation](https://chatgpt.com/c/94788317-a418-8322-836c-261cd1f668d9)
 - Use ChatGPT to systematically compare assignments with solutions (check for discrepancies).
+- Excel: add "find the error exercises" (e.g., using absolute/relative references)
+- Provide a video explaining the working directory setup
+- There should be a clear separation between exercise time and discussion of solutions / explanations of new concepts (maybe visualize with an introductory slide and bring a physical counter?)
 
 ### Optional extensions
 
+- Create an accessible ressource (a repository?) with clear contribution paths and linked access
+- Communication plan (e.g., for scheduling in time-edit, summary of updates, question for improvements)
+- AI policy (maybe custom GPT?)
+- Explicit learning goals per session?
 - Create interactive practice materials based on [quarto-live (pyodide)](https://r-wasm.github.io/quarto-live/) (supports pandas)? Maybe based on a survey of the most urgent areas?
