@@ -1,4 +1,5 @@
 _site/
+/.build/
 _freeze/
 _pdf-tmp/
 .quarto/

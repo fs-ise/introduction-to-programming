@@ -16,12 +16,17 @@ Visit the [course website](https://fs-ise.github.io/introduction-to-programming/
 
 ## For developers
 
-Requires Python 3.11+ and [Quarto 1.8+](https://quarto.org/docs/get-started/). From the repository root:
+Requires Python 3.11+, [Quarto 1.8+](https://quarto.org/docs/get-started/), and Docker. From the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
 make site-fast  # render the website
 make site       # render exercises and the website
+make pdfs       # generate slide PDFs (Docker builds the Decktape image)
 ```
+
+Docker runs the pinned Decktape version and its browser dependencies, so
+Decktape does not need to be installed on the host. Use `make decktape-image`
+to rebuild the image manually.
 
 See the [Quarto project guide](https://quarto.org/docs/projects/quarto-projects.html) and the available targets in the [Makefile](Makefile).

@@ -1,6 +1,8 @@
 QUARTO ?= quarto
 PYTHON ?= python
-DOCKER_IMAGE ?= teaching-repository-template-decktape
+DOCKER_IMAGE ?= introduction-to-programming-decktape
+DECKTAPE_STAMP := .build/decktape-image.stamp
+DECKTAPE_IMAGE_DEPS := Dockerfile
 SRC_SLIDES_DIR := slides
 OUT_DIR := _site
 SLIDES_DIR := $(OUT_DIR)/slides
@@ -13,9 +15,9 @@ GROUP_SCHEDULE := _groups.qmd
 NOTES_PDF := $(OUT_DIR)/notes.pdf
 NOTES_COMBINED := _pdf-tmp/notes.qmd
 CHEAT_SHEET_PDF := materials/excel-cheat-sheet.pdf
-.PHONY: help site site-fast pdfs notes cheat-sheet exercises all sync-events clean
+.PHONY: help site site-fast pdfs notes cheat-sheet exercises all sync-events clean decktape-image decktape-image-check
 help:
-	@echo "Targets: site, pdfs, notes, cheat-sheet, exercises (assignment and solution PDFs), all, sync-events, clean"
+	@echo "Targets: site, pdfs, notes, cheat-sheet, exercises (assignment and solution PDFs), all, sync-events, decktape-image, clean"
 site-fast:
 	$(QUARTO) render --no-clean
 site: exercises site-fast
@@ -28,6 +30,26 @@ exercises:
 	$(QUARTO) render exercises --profile solution --to pdf --output-dir $(abspath _pdf-tmp/exercises-solution) --no-clean
 	@for f in _pdf-tmp/exercises-solution/*.pdf; do [ -e "$$f" ] || continue; name=$${f##*/}; mv "$$f" "_site/exercises/$${name%.pdf}_solution.pdf"; done
 pdfs: $(SLIDES_PDF)
+
+$(DECKTAPE_STAMP): $(DECKTAPE_IMAGE_DEPS)
+	@echo "Building DeckTape Docker image: $(DOCKER_IMAGE)"
+	docker build --tag "$(DOCKER_IMAGE)" .
+	@mkdir -p "$(dir $@)"
+	@touch "$@"
+
+decktape-image-check: $(DECKTAPE_STAMP)
+	@if ! docker image inspect "$(DOCKER_IMAGE)" >/dev/null 2>&1; then \
+		echo "DeckTape Docker image is missing; rebuilding it"; \
+		docker build --tag "$(DOCKER_IMAGE)" .; \
+		mkdir -p "$(dir $(DECKTAPE_STAMP))"; \
+		touch "$(DECKTAPE_STAMP)"; \
+	fi
+
+decktape-image:
+	@echo "Rebuilding DeckTape Docker image: $(DOCKER_IMAGE)"
+	docker build --tag "$(DOCKER_IMAGE)" .
+	@mkdir -p "$(dir $(DECKTAPE_STAMP))"
+	@touch "$(DECKTAPE_STAMP)"
 
 notes: $(NOTES_PDF)
 
@@ -42,13 +64,35 @@ $(NOTES_PDF): course.yml $(GROUP_SCHEDULE) $(TEACHING_CHECKLIST) $(NOTES_QMD) as
 	@$(QUARTO) render $(NOTES_COMBINED) --to pdf --output notes.pdf
 	@mv notes.pdf $(NOTES_PDF)
 	@rm -f $(NOTES_COMBINED)
-$(SLIDES_DIR)/%.pdf: $(SRC_SLIDES_DIR)/%.qmd _quarto.yml slides/_metadata.yml assets/mermaid.css assets/mermaid-init.json scripts/mermaid_style.lua scripts/decktape.sh
-	@mkdir -p $(SLIDES_DIR)
-	$(QUARTO) render $< --profile pdf --output-dir $(abspath _pdf-tmp)
-	@mv _pdf-tmp/slides/$*.html $(SLIDES_DIR)/$*-pdf.html
-	@python3 -m http.server 8000 --directory _site >/tmp/quarto-template-http.log 2>&1 & echo $$! > .server.pid
-	@sleep 2; ./scripts/decktape.sh "http://localhost:8000/slides/$*-pdf.html" "$@"; status=$$?; kill $$(cat .server.pid); rm -f .server.pid $(SLIDES_DIR)/$*-pdf.html; rm -rf _pdf-tmp; exit $$status
+$(SLIDES_DIR)/%.pdf: \
+	$(SRC_SLIDES_DIR)/%.qmd \
+	_quarto.yml \
+	slides/_metadata.yml \
+	assets/mermaid.css \
+	assets/mermaid-init.json \
+	scripts/mermaid_style.lua \
+	scripts/decktape.sh \
+	| decktape-image-check
+	@set -eu; \
+		tmp_dir="$(abspath _pdf-tmp)/$*"; \
+		cleanup() { \
+			status=$$?; \
+			rm -rf "$$tmp_dir"; \
+			exit $$status; \
+		}; \
+		trap cleanup EXIT INT TERM; \
+		mkdir -p "$(SLIDES_DIR)" "$$tmp_dir"; \
+		$(QUARTO) render "$<" --profile pdf --output-dir "$$tmp_dir"; \
+		docker run --rm \
+			--env HOST_UID="$$(id -u)" \
+			--env HOST_GID="$$(id -g)" \
+			--volume "$(CURDIR):/work" \
+			--workdir /work \
+			"$(DOCKER_IMAGE)" \
+			./scripts/decktape.sh \
+			"_pdf-tmp/$*/slides/$*.html" \
+			"$@"
 sync-events:
 	$(PYTHON) scripts/sync_events.py
 clean:
-	rm -rf _site _freeze _pdf-tmp .quarto $(NOTES_COMBINED) $(CHEAT_SHEET_PDF)
+	rm -rf _site _freeze _pdf-tmp .quarto .build $(NOTES_COMBINED) $(CHEAT_SHEET_PDF)
